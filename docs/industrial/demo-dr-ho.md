@@ -202,5 +202,5 @@ Found and fixed.
 Found, to know before the demo.
 - **Build the demo chat the night before.** Live, "Is social media bad for teenagers?" failed once after 61 seconds (it built fine when tried again), and "Generative AI for data analysis" first asks "Which one do you mean?". A topic about AI hiring picked the plain "Algorithm" article, so its case quoted a dictionary line.
 - **The level climbs slowly.** After one strong answer (8 of 9 standards) the level stayed at Clarify, so answer 4 or 5 rounds the night before, as step 1 says.
-- **The Assessor missed a pick that contradicts its reason.** "A, publish now, because a person should check the numbers" still got Logic and 8 of 9. In the demo, give a pick and a reason that agree. This is a finding for the Assessor, to fix with the human marks later.
+- **The Assessor missed a pick that contradicts its reason.** "A, publish now, because a person should check the numbers" still got Logic and 8 of 9. Fixed the same day (Assessor 2026-11-28c), it now catches 4 of 4 made-up contradictions, but still give a pick and a reason that agree in the demo.
 - **The chance bars do not add up to 100%.** On Machine 3 they were 90%, 13% and 1%, since a machine can have two faults at once (Machine 3 really did). Say so if Dr Ho asks.

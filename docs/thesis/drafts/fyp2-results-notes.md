@@ -73,7 +73,7 @@ Discussion points.
 
 ## 6. Demo rehearsal (system test)
 
-`docs/industrial/demo-dr-ho.md`, last section. All steps ran on the live app. Two small bugs fixed. The Assessor gave Logic to an A or B pick that contradicted its own reason, twice, which is a finding for section 1.
+`docs/industrial/demo-dr-ho.md`, last section. All steps ran on the live app. Two small bugs fixed. The Assessor gave Logic to an A or B pick that contradicted its own reason, twice. A clearer logic rule (Assessor 2026-11-28c) then caught 4 of 4 made-up contradictions; on the 73 marked answers it changed only 3 logic marks, 1 wrongly. Single runs swing by about 0.15 in kappa, so report several runs in FYP2.
 
 ## 7. Teaching study (method only, results in FYP2)
 
