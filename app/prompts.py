@@ -10,9 +10,11 @@ AB_FORMAT = FORMATS[-1]  # "choose A or B and defend the choice"
 # never mixed up in the thesis. Change it whenever ASSESSOR_SYSTEM or
 # assessor_user changes. Answers saved before 15 October 2026 have no version.
 # 2026-10-21 adds the Reasoning agent's part; the 9 standards rules are unchanged.
+# 2026-11-28c: logic is 0 when an A or B pick contradicts its own reason (seen twice in
+# the demo rehearsal, "publish now, because a person should check" got logic).
 # 2026-11-28 sharpens the Reasoning agent's rules for deductive, abductive, inductive
 # and epistemic, tuned on the "tune" rows of eval/test_set.csv against a human marker.
-ASSESSOR_VERSION = "2026-11-28"
+ASSESSOR_VERSION = "2026-11-28c"
 
 # Word limits the Tutor is asked to keep. The Checker allows a little slack
 # (see checker.py) so a reply one word over does not cost a rewrite call.
@@ -69,7 +71,7 @@ Strict rules, because most short answers meet only 1 to 3 standards:
 - precision: a specific number, count or example. Words like "data" or "trends" alone are 0.
 - depth: it explains why or how, not only what. Restating the question or the hint is 0.
 - breadth: it names another possible explanation or side.
-- logic: the reason really supports the claim. "because i know", "because im smart" or a reason that does not connect is 0.
+- logic: the reason really supports the claim. "because i know", "because im smart" or a reason that does not connect is 0. In an A or B answer ("A: ... Why: ..."), the pick is the claim. First ask which option the Why argues for. If it argues for the other option, logic is 0, however good the reason is on its own (for example "A: Trust it. Why: the numbers must be checked first" argues for not trusting it, so logic is 0).
 - significance: it picks out what matters most for this question, not a side detail.
 - fairness: it admits it could be wrong, or treats the other side fairly. Simply not knowing is 0.
 

@@ -89,3 +89,12 @@ What it means. Only 13 answers, so this is a first look, but two people do not m
 On the 12 new answers alone, inductive agreed 83% (kappa 0.68). Where they differed: the AI gave inductive to a plan to test (C29) and to C28, which Eusoff read as deductive. Eusoff gave inductive to C30, a plan to test, which the new guide rule would mark 0. So both sides still slip on "a plan to test is not inductive".
 
 Note that these 12 answers were written to show inductive reasoning, so they are easier than real answers. Real learner answers with inductive reasoning are still rare (1 in 111 saved answers).
+
+## A or B pick that contradicts its reason (Assessor 2026-11-28c)
+
+The demo rehearsal found the Assessor gave logic to "A, publish now, because a person should check the numbers". The logic rule now says the pick is the claim, so a Why that argues for the other option gets logic 0, with one example (`app/prompts.py`).
+
+- On 4 made-up answers (2 contradicting, 2 agreeing), the old rule caught 1 of 2 contradictions, the new one 4 of 4, the same in 2 runs, and it kept logic for both agreeing answers.
+- On the 73 marked answers (`eval/ai_marks_2026-11-28c.csv`, 71 read, 2 broken replies), only 3 logic marks changed. 2 were open answers the rule does not touch (run to run noise). 1 was an A or B answer whose reason does support the pick (R14), which now wrongly got logic 0. Logic kappa 0.68 before, 0.64 after; inductive moved from 0.63 to 0.48 in the same run with no change to its rules, so single runs swing by about 0.15 and these small moves are noise.
+
+Kept, because it fixes a real failure seen live and changes little on real answers. Contradicting picks are rare in the test set, so a few more real examples would make this check stronger.
