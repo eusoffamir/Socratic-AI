@@ -179,5 +179,28 @@ The full list, including older questions, is in `questions-for-dr-ho.md`.
 - The engineer's checklist on Rules of thumb is our draft, built from the published rules. A real inspector should check it.
 - Your own machine only makes sense for a milling machine like the one in the data. A real plant machine needs its own data and rules.
 - For a student's new topic, the case map is drafted by the AI from Wikipedia, and each box shows its quote so it can be checked.
-- The Reasoning agent has not been checked against a human marker yet. The marking sheet is ready.
+- The Reasoning agent was checked against one human marker on 28 November. 7 of 9 standards agree well, the reasoning types less, and a second marker has started. Two people also disagree on the reasoning types, so the marking guide now has clearer rules (`docs/evaluation/human-marks-2026-11-28.md`).
 - The RootAI name has not been checked with SSM or MyIPO yet.
+
+## Rehearsal, 28 November 2026
+
+Run by Claude in Edge. Knowledge and Diagnosis were run on the live app. The chat was run on a local copy of the same code with real Gemini, so no test chat went into the study database.
+
+Works as the script says.
+- /api/health ok, /api/config ai_guard true.
+- Knowledge opens on Summary in about 3 seconds, five faults, all three ticks, and the line about 7,000 past runs.
+- Machine 1, Check all for me. Strain low, then power low, power failure at 99% after 2 of 6 readings, the expert rule holds, it really was power failure. The Why text reads well.
+- Full data shows the graph and "Tested on 114 failed machines, RootAI found the right cause 98% of the time".
+- Machine 3, one check at a time. Power normal, gap normal, then strain, overstrain at 90%, it really was tool wear and overstrain.
+- Your own machine (L, 300, 308, 1300, 40). Heat dissipation failure at 92% after 2 checks, the rule holds, no "It really was" line.
+- A new chat answered each turn in 3 to 7 seconds, and the progress panel and Thought process open.
+
+Found and fixed.
+- On Your own machine the line at the bottom said "checking 2.2 of 4 readings", because it used the readings you typed, not the 6 the test used. It now always says 6.
+- The Planner's line in Thought process could show code words like "ab_only_mode". The page now says "A or B mode".
+
+Found, to know before the demo.
+- **Build the demo chat the night before.** Live, "Is social media bad for teenagers?" failed once after 61 seconds (it built fine when tried again), and "Generative AI for data analysis" first asks "Which one do you mean?". A topic about AI hiring picked the plain "Algorithm" article, so its case quoted a dictionary line.
+- **The level climbs slowly.** After one strong answer (8 of 9 standards) the level stayed at Clarify, so answer 4 or 5 rounds the night before, as step 1 says.
+- **The Assessor missed a pick that contradicts its reason.** "A, publish now, because a person should check the numbers" still got Logic and 8 of 9. In the demo, give a pick and a reason that agree. This is a finding for the Assessor, to fix with the human marks later.
+- **The chance bars do not add up to 100%.** On Machine 3 they were 90%, 13% and 1%, since a machine can have two faults at once (Machine 3 really did). Say so if Dr Ho asks.

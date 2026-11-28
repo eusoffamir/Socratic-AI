@@ -2122,7 +2122,7 @@ function askThoughtHTML(t, feedback){
     feedback ? `<li><b>Feedback.</b> ${inline(feedback)}</li>` : '',
     `<li><b>Assessor.</b> Your answer met ${n} of 9 standards${n ? ` (${list(t.standards_met)})` : ''}${t.move ? `, and it showed the ${esc(t.move)} move` : ''}.</li>`,
     `<li><b>Reasoning agent.</b> ${t.reasoning.length ? `Reasoning shown is ${list(t.reasoning)}` : 'No clear type of reasoning yet'}${t.knowledge.length ? `, using ${list(t.knowledge)} knowledge` : ''}.</li>`,
-    t.plan ? `<li><b>Planner.</b> ${esc(t.plan)}</li>` : '',
+    t.plan ? `<li><b>Planner.</b> ${esc(t.plan.replace(/\bab[_ -]?only(?:[_ ]mode)?\b/gi, 'A or B mode'))}</li>` : '',  // no code names for the learner
     t.guard.length ? `<li><b>Rules.</b> ${t.guard.map(esc).join(' ')}</li>` : '',
     `<li><b>Tutor and Checker.</b> The next question is at the ${esc(t.next.level || 'same')} level${t.next.format ? ` as ${esc(t.next.format)}` : ''}, and ${t.rewrites ? `the Checker asked for ${t.rewrites} rewrite${t.rewrites === 1 ? '' : 's'}` : 'the Checker passed the first draft'}.</li>`,
   ];
@@ -2931,7 +2931,7 @@ function diagOwnRead(){
 const dgLow = s => s.charAt(0).toLowerCase() + s.slice(1);
 function dgFleetHTML(v){
   const F = diag.list.fleet;
-  return `<p class="dg-fleet">Tested on ${F.machines} failed machines, RootAI found the right cause ${F.right_pct}% of the time, checking ${F.avg_checks} of ${v.given.length} readings on average.</p>`;
+  return `<p class="dg-fleet">Tested on ${F.machines} failed machines, RootAI found the right cause ${F.right_pct}% of the time, checking ${F.avg_checks} of ${F.readings || 6} readings on average.</p>`;
 }
 // Summary: what RootAI checked, one line each, then the next check to make (or the answer),
 // and the chance of each fault as plain bars.

@@ -31,7 +31,7 @@ CONFIDENT = 0.9  # stop when one fault reaches this chance
 TRAIN_RECORDS = 7000
 # Every failed test machine, following the best check until 90 percent sure
 # (python -m eval.diagnose_fleet, 27 November 2026): 112 of 114 right, 2.2 readings on average.
-FLEET = {"machines": 114, "right": 112, "right_pct": 98, "avg_checks": 2.2}
+FLEET = {"machines": 114, "right": 112, "right_pct": 98, "avg_checks": 2.2, "readings": len(CHECKS)}
 
 CHECK_NAMES = {"gap": "Temperature gap", "speed": "Spindle speed", "torque": "Torque",
                "wear": "Tool wear", "power": "Power", "strain": "Strain on the tool"}
