@@ -47,6 +47,16 @@ Dr Ho listed four. The choice depends on the topic and on how many students we c
 
 **Suggestion.** Pilot with Dr Ho's master students (5 to 10), then run the main study with a foundation cohort. Eusoff and Dr Ho decide.
 
+**Eusoff's pick, to suggest to Dr Ho (28 November 2026), timed on the UTP Academic Calendar 2027** (one calendar for foundation, undergraduate and MSc taught courses, https://www.utp.edu.my/wp-content/uploads/2026/11/UTP-Academic-Calendar-2027.pdf).
+
+| | Who | When | Why then |
+|---|---|---|---|
+| Pilot | Dr Ho's master students, Intro to AI, 5 to 10 | Week 3 or 4 (25 January to 5 February) | Before the no physical class days, 3 to 10 February (Chinese New Year) |
+| Main study | One foundation Physics I class (Engineering and Science stream) | Pretest, session and posttest in week 6 to 8 (15 February to 7 March), delayed test 1 week later | Physics I is a first trimester subject with clear material. Avoids 8 to 12 March (no physical class, Hari Raya Aidilfitri) |
+| Fallback | Same foundation class | Week 10 or 11 (15 to 28 March) | If ethics approval is late. Lectures end 2 April, exams 6 to 20 April |
+
+Not yet known. How many students a January foundation Physics I class has (ask the Centre for Foundation Studies), and how long UTP ethics approval takes.
+
 ## How many students
 
 These are standard power figures (Cohen, 1988), for a 5 percent significance level and an 80 percent chance of finding a real effect.
