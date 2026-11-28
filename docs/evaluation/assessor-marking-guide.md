@@ -109,7 +109,7 @@ Write the **one** move the answer mainly makes:
 - Mark what the answer **does**, not the words it uses. "I think" does not make an answer abductive.
 - A bare claim with no step from one idea to another ("it is luck") is 0 on all three.
 
-**Ask these in order (added 28 November 2026).** The same marker gave different reasoning marks to the same answers a few hours apart, always on borderline answers, so these rules settle the borderline cases. They match the Reasoning agent's rules in `app/reasoning.py`, so a person and the AI mark the same way.
+**Ask these in order (added 28 November 2026).** Two markers gave different reasoning marks to the same answers, always on borderline ones, so these rules settle the borderline cases. They match the Reasoning agent's rules in `app/reasoning.py`, so a person and the AI mark the same way.
 
 1. **Is there a step?** The answer must give a reason and a claim joined in its own words ("so", "because", "since", or the same meaning). No step means 0 on all three. A reason that is only a name ("because overfitting", "because of luck") is not a step, since it does not say how the name leads to the claim.
 2. **Inductive?** The learner turns several cases, results or observations into a general idea. They must do it themselves. Naming or criticising someone else's leap ("they assume past wins mean future wins") is not inductive. One case is not enough, and a plan to test many times is not inductive yet, because no results are turned into an idea.

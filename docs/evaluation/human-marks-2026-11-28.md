@@ -70,8 +70,8 @@ What it means. Getting more steps does not help, because "forward along a link i
 
 Re-reading saved steps with new rules needs no model call: `python eval/reread_graph.py <file>`.
 
-## The same marker twice (28 November 2026, later)
+## A second marker, first 13 answers (28 November 2026, later)
 
-Eusoff marked 13 of the answers again by chance, on the second marker sheet, without looking at his first marks (`eval/marks_eusoff_repeat.csv`). 238 of 273 marks were the same (87%). The 9 standards mostly held (precision, depth, breadth, fairness kappa 0.58 to 1.00, accuracy 0.40). The reasoning types did not: inductive went from 2 answers to 0, abductive from 3 to 0, and deductive agreed only 77% (kappa 0.26).
+A second marker (a classmate) started on the "Second Marker Sheet" and marked 13 answers, without seeing Eusoff's marks (`eval/marks_second.csv`, more to come). On those 13, 238 of 273 marks were the same as Eusoff's (87%). The 9 standards mostly held (precision, depth, breadth, fairness kappa 0.58 to 1.00, accuracy 0.40). The reasoning types did not: the second marker gave inductive to 0 answers where Eusoff gave 2, abductive to 0 where Eusoff gave 3, and deductive agreed only 77% (kappa 0.26).
 
-What it means. Only 13 answers, so this is a first look, but even one careful person does not mark the reasoning types the same way twice. That limits how well any AI can agree with a human on them, and it is a second reason (with the graph reading) to make the rules for the three reasoning types clearer in the marking guide before the second marker starts.
+What it means. Only 13 answers, so this is a first look, but two people do not mark the reasoning types the same way. That limits how well any AI can agree with a human on them. The differences were all on borderline answers (a cause given only as a name, someone else's leap described, a plan to test), so the marking guide now has 4 questions to ask in order and made-up near misses (section "The reasoning types"). The second marker started before that was added.
