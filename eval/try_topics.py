@@ -107,7 +107,7 @@ def check_items(items):
         if item["question"].count("?") > 1:
             problems.append(f"{where}: more than one question")
         if item["reasoning"] == "inductive" and not re.search(
-                r"\d.*\d|several|many|each|every|both|all|some|cases|times|people|countries|studies|years", item["situation"], re.I):
+                r"\d.*\d|\b(3|three)\b|several|many|each|every|both|all|some|cases|times|people|countries|studies|years|,.*,.*\band\b", item["situation"], re.I):
             problems.append(f"{where}: inductive situation may give only one case")
     return problems
 

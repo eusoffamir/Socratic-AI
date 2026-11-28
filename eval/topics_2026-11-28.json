@@ -1,0 +1,3683 @@
+[
+ {
+  "request": "Why centrifugal pumps fail",
+  "build_seconds": 19.6,
+  "topic": {
+   "id": "t7f1302d6b9",
+   "topic": "Centrifugal pump failure and air blockage",
+   "cases": [
+    {
+     "id": "t7f1302d6b9-1",
+     "topic": "Centrifugal pump failure and air blockage",
+     "title": "Air in the Pump",
+     "mission": "Understand how gas bubbles block liquid flow.",
+     "tag": "Factual",
+     "tool": null,
+     "scenario": "A worker notices the water flow dropping in a mineral plant pump. The worker says, \"The froth contains air, but it will just pass through like water.\"",
+     "notes": [
+      "Froth contains air that tends to block conventional pumps and cause loss of prime.",
+      "Fluid enters the pump impeller along or near to the rotating axis and is accelerated.",
+      "Air escapes to the back of the impeller and a special expeller discharges the air.",
+      "All energy transferred to the fluid is derived from the mechanical energy driving the impeller.",
+      "The energy usage in a pumping installation is determined by the flow required."
+     ],
+     "reading": {
+      "idea": [
+       "Centrifugal pumps move fluids using an impeller.",
+       "The fluid enters near the rotating axis.",
+       "Froth and air can block this movement.",
+       "Special designs help remove trapped air."
+      ],
+      "example": "A pump handling mineral froth can lose its prime when air builds up inside.",
+      "key_words": [
+       [
+        "impeller",
+        "The rotating part of a centrifugal pump that accelerates fluid."
+       ],
+       [
+        "prime",
+        "The state where a pump is fully charged with liquid to operate."
+       ],
+       [
+        "froth",
+        "A mixture of liquid and gas bubbles."
+       ]
+      ],
+      "think": "How does air stop a pump from working properly?"
+     },
+     "knowledge": {
+      "nodes": [
+       {
+        "id": "n1",
+        "type": "factual",
+        "note": 0,
+        "label": "Froth blocks flow",
+        "quote": "Froth contains air that tends to block conventional pumps and cause loss of prime.",
+        "from": "Centrifugal pump"
+       },
+       {
+        "id": "n2",
+        "type": "conceptual",
+        "note": 1,
+        "label": "Fluid enters axis",
+        "quote": "The fluid enters the pump impeller along or near to the rotating axis and is accelerated",
+        "from": "Centrifugal pump"
+       },
+       {
+        "id": "n3",
+        "type": "procedural",
+        "note": 2,
+        "label": "Expeller removes air",
+        "quote": "Air escapes to the back of the impeller and a special expeller discharges the air back to the suction tank.",
+        "from": "Centrifugal pump"
+       },
+       {
+        "id": "n4",
+        "type": "causal",
+        "note": 3,
+        "label": "Energy from motor",
+        "quote": "All energy transferred to the fluid is derived from the mechanical energy driving the impeller.",
+        "from": "Centrifugal pump"
+       },
+       {
+        "id": "n5",
+        "type": "relational",
+        "note": 4,
+        "label": "Energy and flow",
+        "quote": "The energy usage in a pumping installation is determined by the flow required",
+        "from": "Centrifugal pump"
+       },
+       {
+        "id": "mk1",
+        "type": "strategic",
+        "text": "Some pumps may feature a large eye, an inducer or recirculation of pressurized froth.",
+        "label": "Recirculate froth",
+        "quote": "Some pumps may feature a large eye, an inducer or recirculation of pressurized froth from the pump discharge back to the suction to break the bubbles.",
+        "from": "Centrifugal pump"
+       },
+       {
+        "id": "mk2",
+        "type": "procedural",
+        "text": "In the pulp and paper industry holes are drilled in the impeller to let air escape.",
+        "label": "Drill holes",
+        "quote": "In the pulp and paper industry holes are drilled in the impeller. Air escapes to the back",
+        "from": "Centrifugal pump"
+       },
+       {
+        "id": "mk3",
+        "type": "epistemic",
+        "text": "Air is less dense than water so it accumulates in the low pressure eye of the impeller.",
+        "label": "Air accumulates"
+       }
+      ],
+      "edges": [
+       [
+        "n1",
+        "supports",
+        "mk3"
+       ],
+       [
+        "n2",
+        "causes",
+        "mk3"
+       ],
+       [
+        "n3",
+        "then",
+        "mk1"
+       ],
+       [
+        "n4",
+        "supports",
+        "mk2"
+       ],
+       [
+        "n5",
+        "leads_to",
+        "mk1"
+       ]
+      ]
+     },
+     "generated": true,
+     "source": {
+      "kind": "wikipedia",
+      "articles": [
+       {
+        "title": "Centrifugal pump",
+        "url": "https://en.wikipedia.org/wiki/Centrifugal_pump"
+       },
+       {
+        "title": "Pump",
+        "url": "https://en.wikipedia.org/wiki/Pump"
+       }
+      ]
+     },
+     "heuristics": {
+      "root": "q1",
+      "nodes": [
+       {
+        "id": "q1",
+        "kind": "question",
+        "text": "Does the fluid contain air bubbles or froth?",
+        "why": "n1"
+       },
+       {
+        "id": "q2",
+        "kind": "decision",
+        "text": "Use an air expeller or special impeller holes to clear the gas.",
+        "why": "n3"
+       },
+       {
+        "id": "q3",
+        "kind": "decision",
+        "text": "Proceed with normal pumping operations.",
+        "why": "n2"
+       }
+      ],
+      "edges": [
+       [
+        "q1",
+        "yes",
+        "q2"
+       ],
+       [
+        "q1",
+        "no",
+        "q3"
+       ]
+      ]
+     },
+     "model": {
+      "nodes": [
+       {
+        "id": "cause",
+        "why": "n1",
+        "text": "The fluid contains trapped air and froth.",
+        "parents": [],
+        "chances": [
+         {
+          "given": {},
+          "percent": 40
+         }
+        ]
+       },
+       {
+        "id": "sign1",
+        "why": "n1",
+        "text": "The pump loses its prime and flow drops.",
+        "parents": [
+         "cause"
+        ],
+        "chances": [
+         {
+          "given": {
+           "cause": true
+          },
+          "percent": 80
+         },
+         {
+          "given": {
+           "cause": false
+          },
+          "percent": 10
+         }
+        ]
+       },
+       {
+        "id": "sign2",
+        "why": "n2",
+        "text": "Air bubbles accumulate near the impeller axis.",
+        "parents": [
+         "cause"
+        ],
+        "chances": [
+         {
+          "given": {
+           "cause": true
+          },
+          "percent": 75
+         },
+         {
+          "given": {
+           "cause": false
+          },
+          "percent": 15
+         }
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "cause",
+        "causes",
+        "sign1"
+       ],
+       [
+        "cause",
+        "causes",
+        "sign2"
+       ]
+      ],
+      "findings": [
+       {
+        "move": "deductive",
+        "target": "sign1",
+        "given": {
+         "cause": true
+        },
+        "label": "the pump loses its prime and flow drops, when the fluid contains trapped air and froth",
+        "percent": 80
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {},
+        "label": "the fluid contains trapped air and froth, before seeing any sign",
+        "percent": 40
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": true
+        },
+        "label": "the fluid contains trapped air and froth, after seeing that the pump loses its prime and flow drops",
+        "percent": 84
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": true,
+         "sign2": true
+        },
+        "label": "the fluid contains trapped air and froth, after seeing that the pump loses its prime and flow drops and air bubbles accumulate near the impeller axis",
+        "percent": 96
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": false,
+         "sign2": false
+        },
+        "label": "the fluid contains trapped air and froth, when neither sign shows",
+        "percent": 4
+       }
+      ],
+      "lesson": "Seeing both signs moves the chance that the fluid contains trapped air and froth from 40% to 96%, and seeing neither moves it to 4%.",
+      "guessed": true,
+      "guess": {
+       "cause": {
+        "text": "The fluid contains trapped air and froth.",
+        "why": "n1",
+        "chance": 40
+       },
+       "signs": [
+        {
+         "text": "The pump loses its prime and flow drops.",
+         "why": "n1",
+         "if_cause": 80,
+         "if_not": 10
+        },
+        {
+         "text": "Air bubbles accumulate near the impeller axis.",
+         "why": "n2",
+         "if_cause": 75,
+         "if_not": 15
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "t7f1302d6b9-2",
+     "topic": "Centrifugal pump failure and air blockage",
+     "title": "Multistage Pressure",
+     "mission": "Learn how multiple impellers increase fluid pressure.",
+     "tag": "Conceptual",
+     "tool": null,
+     "scenario": "An engineer designing a boiler feedwater system says, \"One single impeller is enough to reach twenty-one megapascals of pressure.\"",
+     "notes": [
+      "A centrifugal pump containing two or more impellers is called a multistage centrifugal pump.",
+      "For higher pressures at the outlet, impellers can be connected in series.",
+      "At each stage, the fluid is directed to the center before making its way to the discharge.",
+      "A common application of the multistage centrifugal pump is the boiler feedwater pump.",
+      "Each feedpump is a multistage centrifugal pump producing 150 liters per second at 21 megapascals."
+     ],
+     "reading": {
+      "idea": [
+       "Single impellers have pressure limits.",
+       "Connecting impellers in series creates a multistage pump.",
+       "Each stage adds more energy to the fluid.",
+       "This achieves much higher outlet pressure."
+      ],
+      "example": "Boiler systems use multistage pumps to reach extremely high pressures safely.",
+      "key_words": [
+       [
+        "multistage",
+        "Containing two or more impellers working together."
+       ],
+       [
+        "series",
+        "Connected one after another to increase total effect."
+       ],
+       [
+        "megapascal",
+        "A unit of pressure measurement abbreviated as MPa."
+       ]
+      ],
+      "think": "Why do we need multiple impellers for high pressure tasks?"
+     },
+     "knowledge": {
+      "nodes": [
+       {
+        "id": "n1",
+        "type": "conceptual",
+        "note": 0,
+        "label": "Multistage pump",
+        "quote": "A centrifugal pump containing two or more impellers is called a multistage centrifugal pump.",
+        "from": "Centrifugal pump"
+       },
+       {
+        "id": "n2",
+        "type": "procedural",
+        "note": 1,
+        "label": "Connect in series",
+        "quote": "For higher pressures at the outlet, impellers can be connected in series.",
+        "from": "Centrifugal pump"
+       },
+       {
+        "id": "n3",
+        "type": "procedural",
+        "note": 2,
+        "label": "Direct to center",
+        "quote": "At each stage, the fluid is directed to the center before making its way to the discharge on the outer diameter.",
+        "from": "Centrifugal pump"
+       },
+       {
+        "id": "n4",
+        "type": "factual",
+        "note": 3,
+        "label": "Boiler feedwater",
+        "quote": "A common application of the multistage centrifugal pump is the boiler feedwater pump.",
+        "from": "Centrifugal pump"
+       },
+       {
+        "id": "n5",
+        "type": "factual",
+        "note": 4,
+        "label": "High pressure output",
+        "quote": "Each feedpump is a multistage centrifugal pump producing 150 L/s at 21 MPa.",
+        "from": "Centrifugal pump"
+       },
+       {
+        "id": "mk3",
+        "type": "causal",
+        "text": "High pressure tasks exceed the capability of a single impeller stage.",
+        "label": "Single limit"
+       }
+      ],
+      "edges": [
+       [
+        "n1",
+        "defines",
+        "n2"
+       ],
+       [
+        "n2",
+        "causes",
+        "n5"
+       ],
+       [
+        "n3",
+        "then",
+        "n2"
+       ],
+       [
+        "n4",
+        "supports",
+        "n5"
+       ],
+       [
+        "n5",
+        "supports",
+        "mk3"
+       ]
+      ]
+     },
+     "generated": true,
+     "source": {
+      "kind": "wikipedia",
+      "articles": [
+       {
+        "title": "Centrifugal pump",
+        "url": "https://en.wikipedia.org/wiki/Centrifugal_pump"
+       },
+       {
+        "title": "Pump",
+        "url": "https://en.wikipedia.org/wiki/Pump"
+       }
+      ]
+     },
+     "heuristics": {
+      "root": "q1",
+      "nodes": [
+       {
+        "id": "q1",
+        "kind": "question",
+        "text": "Does the system require very high outlet pressure?",
+        "why": "n2"
+       },
+       {
+        "id": "q2",
+        "kind": "decision",
+        "text": "Configure multiple impellers in series for higher pressure.",
+        "why": "n2"
+       },
+       {
+        "id": "q3",
+        "kind": "decision",
+        "text": "Use a single impeller or parallel connection for flow."
+       }
+      ],
+      "edges": [
+       [
+        "q1",
+        "yes",
+        "q2"
+       ],
+       [
+        "q1",
+        "no",
+        "q3"
+       ]
+      ]
+     },
+     "model": {
+      "nodes": [
+       {
+        "id": "cause",
+        "why": "mk3",
+        "text": "The system demands high outlet pressure exceeding single stage limits.",
+        "parents": [],
+        "chances": [
+         {
+          "given": {},
+          "percent": 50
+         }
+        ]
+       },
+       {
+        "id": "sign1",
+        "why": "n2",
+        "text": "The pump uses multiple impellers in series.",
+        "parents": [
+         "cause"
+        ],
+        "chances": [
+         {
+          "given": {
+           "cause": true
+          },
+          "percent": 85
+         },
+         {
+          "given": {
+           "cause": false
+          },
+          "percent": 10
+         }
+        ]
+       },
+       {
+        "id": "sign2",
+        "why": "n3",
+        "text": "Fluid is redirected to the center at each stage.",
+        "parents": [
+         "cause"
+        ],
+        "chances": [
+         {
+          "given": {
+           "cause": true
+          },
+          "percent": 90
+         },
+         {
+          "given": {
+           "cause": false
+          },
+          "percent": 20
+         }
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "cause",
+        "causes",
+        "sign1"
+       ],
+       [
+        "cause",
+        "causes",
+        "sign2"
+       ]
+      ],
+      "findings": [
+       {
+        "move": "deductive",
+        "target": "sign1",
+        "given": {
+         "cause": true
+        },
+        "label": "the pump uses multiple impellers in series, when the system demands high outlet pressure exceeding single stage limits",
+        "percent": 85
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {},
+        "label": "the system demands high outlet pressure exceeding single stage limits, before seeing any sign",
+        "percent": 50
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": true
+        },
+        "label": "the system demands high outlet pressure exceeding single stage limits, after seeing that the pump uses multiple impellers in series",
+        "percent": 89
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": true,
+         "sign2": true
+        },
+        "label": "the system demands high outlet pressure exceeding single stage limits, after seeing that the pump uses multiple impellers in series and fluid is redirected to the center at each stage",
+        "percent": 97
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": false,
+         "sign2": false
+        },
+        "label": "the system demands high outlet pressure exceeding single stage limits, when neither sign shows",
+        "percent": 2
+       }
+      ],
+      "lesson": "Seeing both signs moves the chance that the system demands high outlet pressure exceeding single stage limits from 50% to 97%, and seeing neither moves it to 2%.",
+      "guessed": true,
+      "guess": {
+       "cause": {
+        "text": "The system demands high outlet pressure exceeding single stage limits.",
+        "why": "mk3",
+        "chance": 50
+       },
+       "signs": [
+        {
+         "text": "The pump uses multiple impellers in series.",
+         "why": "n2",
+         "if_cause": 85,
+         "if_not": 10
+        },
+        {
+         "text": "Fluid is redirected to the center at each stage.",
+         "why": "n3",
+         "if_cause": 90,
+         "if_not": 20
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "t7f1302d6b9-3",
+     "topic": "Centrifugal pump failure and air blockage",
+     "title": "Energy Conversion",
+     "mission": "Explore how mechanical energy becomes fluid energy.",
+     "tag": "Causal",
+     "tool": null,
+     "scenario": "A trainee states, \"The centrifugal pump creates energy inside the casing to push the fluid forward.\"",
+     "notes": [
+      "Centrifugal pumps are used to transport fluids by the conversion of rotational kinetic energy.",
+      "The rotational energy typically comes from an engine or electric motor.",
+      "All energy transferred to the fluid is derived from the mechanical energy driving the impeller.",
+      "The fluid gains both velocity and pressure while passing through the impeller.",
+      "This can be measured at isentropic compression, resulting in a slight temperature increase."
+     ],
+     "reading": {
+      "idea": [
+       "Pumps do not create new energy.",
+       "They convert mechanical energy from a motor into fluid energy.",
+       "Fluid gains velocity and pressure as it passes the impeller.",
+       "This process causes a small temperature increase."
+      ],
+      "example": "An electric motor turns the impeller, which speeds up the water flowing through it.",
+      "key_words": [
+       [
+        "kinetic",
+        "Energy of motion."
+       ],
+       [
+        "hydrodynamic",
+        "Relating to the motion of fluids and forces acting on them."
+       ],
+       [
+        "isentropic",
+        "A reversible process where entropy remains constant."
+       ]
+      ],
+      "think": "Where does the energy that moves the fluid actually come from?"
+     },
+     "knowledge": {
+      "nodes": [
+       {
+        "id": "n1",
+        "type": "conceptual",
+        "note": 0,
+        "label": "Energy conversion",
+        "quote": "Centrifugal pumps are used to transport fluids by the conversion of rotational kinetic energy to the hydrodynamic energy of the fluid flow.",
+        "from": "Centrifugal pump"
+       },
+       {
+        "id": "n2",
+        "type": "factual",
+        "note": 1,
+        "label": "Motor power source",
+        "quote": "The rotational energy typically comes from an engine or electric motor.",
+        "from": "Centrifugal pump"
+       },
+       {
+        "id": "n3",
+        "type": "causal",
+        "note": 2,
+        "label": "Derived energy",
+        "quote": "All energy transferred to the fluid is derived from the mechanical energy driving the impeller.",
+        "from": "Centrifugal pump"
+       },
+       {
+        "id": "n4",
+        "type": "causal",
+        "note": 3,
+        "label": "Velocity and pressure",
+        "quote": "The fluid gains both velocity and pressure while passing through the impeller.",
+        "from": "Centrifugal pump"
+       },
+       {
+        "id": "n5",
+        "type": "metacognitive",
+        "note": 4,
+        "label": "Temperature increase",
+        "quote": "This can be measured at isentropic compression, resulting in a slight temperature increase (in addition to the pressure increase).",
+        "from": "Centrifugal pump"
+       },
+       {
+        "id": "mk1",
+        "type": "causal",
+        "text": "The doughnut-shaped diffuser section of the casing decelerates the flow and further increases pressure.",
+        "label": "Diffuser action",
+        "quote": "The doughnut-shaped diffuser, or scroll, section of the casing decelerates the flow and further increases the pressure.",
+        "from": "Centrifugal pump"
+       },
+       {
+        "id": "mk3",
+        "type": "factual",
+        "text": "Energy cannot be created from nothing according to basic physical laws.",
+        "label": "Conservation law"
+       }
+      ],
+      "edges": [
+       [
+        "n1",
+        "supports",
+        "n3"
+       ],
+       [
+        "n2",
+        "causes",
+        "n3"
+       ],
+       [
+        "n3",
+        "causes",
+        "n4"
+       ],
+       [
+        "n4",
+        "then",
+        "mk1"
+       ],
+       [
+        "n5",
+        "supports",
+        "mk3"
+       ]
+      ]
+     },
+     "generated": true,
+     "source": {
+      "kind": "wikipedia",
+      "articles": [
+       {
+        "title": "Centrifugal pump",
+        "url": "https://en.wikipedia.org/wiki/Centrifugal_pump"
+       },
+       {
+        "title": "Pump",
+        "url": "https://en.wikipedia.org/wiki/Pump"
+       }
+      ]
+     },
+     "heuristics": {
+      "root": "q1",
+      "nodes": [
+       {
+        "id": "q1",
+        "kind": "question",
+        "text": "Does the pump create new energy out of nothing?",
+        "why": "n3"
+       },
+       {
+        "id": "q2",
+        "kind": "decision",
+        "text": "Recognize that energy is converted from an external motor.",
+        "why": "n2"
+       },
+       {
+        "id": "q3",
+        "kind": "decision",
+        "text": "Correct the misconception that energy is generated internally.",
+        "why": "n3"
+       }
+      ],
+      "edges": [
+       [
+        "q1",
+        "yes",
+        "q3"
+       ],
+       [
+        "q1",
+        "no",
+        "q2"
+       ]
+      ]
+     },
+     "model": {
+      "nodes": [
+       {
+        "id": "cause",
+        "why": "n2",
+        "text": "An external motor drives the impeller with mechanical energy.",
+        "parents": [],
+        "chances": [
+         {
+          "given": {},
+          "percent": 90
+         }
+        ]
+       },
+       {
+        "id": "sign1",
+        "why": "n4",
+        "text": "The fluid gains velocity and pressure in the impeller.",
+        "parents": [
+         "cause"
+        ],
+        "chances": [
+         {
+          "given": {
+           "cause": true
+          },
+          "percent": 95
+         },
+         {
+          "given": {
+           "cause": false
+          },
+          "percent": 5
+         }
+        ]
+       },
+       {
+        "id": "sign2",
+        "why": "n5",
+        "text": "There is a slight temperature increase from compression.",
+        "parents": [
+         "cause"
+        ],
+        "chances": [
+         {
+          "given": {
+           "cause": true
+          },
+          "percent": 80
+         },
+         {
+          "given": {
+           "cause": false
+          },
+          "percent": 10
+         }
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "cause",
+        "causes",
+        "sign1"
+       ],
+       [
+        "cause",
+        "causes",
+        "sign2"
+       ]
+      ],
+      "findings": [
+       {
+        "move": "deductive",
+        "target": "sign1",
+        "given": {
+         "cause": true
+        },
+        "label": "the fluid gains velocity and pressure in the impeller, when an external motor drives the impeller with mechanical energy",
+        "percent": 95
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {},
+        "label": "an external motor drives the impeller with mechanical energy, before seeing any sign",
+        "percent": 90
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": true
+        },
+        "label": "an external motor drives the impeller with mechanical energy, after seeing that the fluid gains velocity and pressure in the impeller",
+        "percent": 99
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": true,
+         "sign2": true
+        },
+        "label": "an external motor drives the impeller with mechanical energy, after seeing that the fluid gains velocity and pressure in the impeller and there is a slight temperature increase from compression",
+        "percent": 99
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": false,
+         "sign2": false
+        },
+        "label": "an external motor drives the impeller with mechanical energy, when neither sign shows",
+        "percent": 10
+       }
+      ],
+      "lesson": "Seeing both signs moves the chance that an external motor drives the impeller with mechanical energy from 90% to 99%, and seeing neither moves it to 10%.",
+      "guessed": true,
+      "guess": {
+       "cause": {
+        "text": "An external motor drives the impeller with mechanical energy.",
+        "why": "n2",
+        "chance": 90
+       },
+       "signs": [
+        {
+         "text": "The fluid gains velocity and pressure in the impeller.",
+         "why": "n4",
+         "if_cause": 95,
+         "if_not": 5
+        },
+        {
+         "text": "There is a slight temperature increase from compression.",
+         "why": "n5",
+         "if_cause": 80,
+         "if_not": 10
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "source": {
+    "kind": "wikipedia",
+    "articles": [
+     {
+      "title": "Centrifugal pump",
+      "url": "https://en.wikipedia.org/wiki/Centrifugal_pump"
+     },
+     {
+      "title": "Pump",
+      "url": "https://en.wikipedia.org/wiki/Pump"
+     }
+    ]
+   }
+  },
+  "problems": {
+   "Air in the Pump": [],
+   "Multistage Pressure": [],
+   "Energy Conversion": [
+    "graph lacks ['procedural']"
+   ],
+   "skill check": []
+  },
+  "skill_seconds": 2.8,
+  "items": {
+   "t7f1302d6b9:ind-fact": {
+    "id": "t7f1302d6b9:ind-fact",
+    "reasoning": "inductive",
+    "knowledge": "factual",
+    "case": "t7f1302d6b9-1",
+    "situation": "At plant 1, froth caused a pump loss of prime. At plant 2, froth blocked the impeller. At plant 3, froth reduced water flow.",
+    "question": "What common issue do these 3 plant results show about froth in pumps?"
+   },
+   "t7f1302d6b9:ind-conc": {
+    "id": "t7f1302d6b9:ind-conc",
+    "reasoning": "inductive",
+    "knowledge": "conceptual",
+    "case": "t7f1302d6b9-2",
+    "situation": "Pump A uses 2 impellers in series. Pump B uses 3 impellers in series. Pump C uses 4 impellers in series.",
+    "question": "What term describes a centrifugal pump containing 2 or more impellers?"
+   },
+   "t7f1302d6b9:ind-proc": {
+    "id": "t7f1302d6b9:ind-proc",
+    "reasoning": "inductive",
+    "knowledge": "procedural",
+    "case": "t7f1302d6b9-3",
+    "situation": "In test 1, fluid passed through an impeller to gain velocity. In test 2, fluid passed through an impeller to gain pressure. In test 3, fluid passed through an impeller to gain rotational kinetic energy.",
+    "question": "What steps happen to the fluid while passing through the impeller?"
+   },
+   "t7f1302d6b9:ind-caus": {
+    "id": "t7f1302d6b9:ind-caus",
+    "reasoning": "inductive",
+    "knowledge": "causal",
+    "case": "t7f1302d6b9-1",
+    "situation": "In trial 1, air entered the pump and blocked flow. In trial 2, air entered the pump and caused loss of prime. In trial 3, air entered the pump and stopped water movement.",
+    "question": "What do these 3 trials suggest air does inside a pump?"
+   },
+   "t7f1302d6b9:ind-rela": {
+    "id": "t7f1302d6b9:ind-rela",
+    "reasoning": "inductive",
+    "knowledge": "relational",
+    "case": "t7f1302d6b9-2",
+    "situation": "Connecting 2 impellers raises outlet pressure. Connecting 3 impellers raises outlet pressure further. Connecting 4 impellers raises outlet pressure even higher.",
+    "question": "How does connecting more impellers in series change the outlet pressure?"
+   },
+   "t7f1302d6b9:ded-fact": {
+    "id": "t7f1302d6b9:ded-fact",
+    "reasoning": "deductive",
+    "knowledge": "factual",
+    "case": "t7f1302d6b9-2",
+    "situation": "A boiler feedpump is a multistage centrifugal pump producing 150 liters per second at 21 megapascals.",
+    "question": "What pressure does this specific boiler feedpump produce?"
+   },
+   "t7f1302d6b9:ded-conc": {
+    "id": "t7f1302d6b9:ded-conc",
+    "reasoning": "deductive",
+    "knowledge": "conceptual",
+    "case": "t7f1302d6b9-3",
+    "situation": "Centrifugal pumps are used to transport fluids by the conversion of rotational kinetic energy from an electric motor.",
+    "question": "What exact type of energy is converted to transport fluids in this pump?"
+   },
+   "t7f1302d6b9:ded-proc": {
+    "id": "t7f1302d6b9:ded-proc",
+    "reasoning": "deductive",
+    "knowledge": "procedural",
+    "case": "t7f1302d6b9-2",
+    "situation": "For higher pressures at the outlet, impellers can be connected in series where fluid is directed to the center at each stage.",
+    "question": "Where is the fluid directed at each stage in a multistage pump?"
+   },
+   "t7f1302d6b9:ded-caus": {
+    "id": "t7f1302d6b9:ded-caus",
+    "reasoning": "deductive",
+    "knowledge": "causal",
+    "case": "t7f1302d6b9-3",
+    "situation": "All energy transferred to the fluid is derived from the mechanical energy driving the impeller.",
+    "question": "Why does the fluid gain energy inside the pump casing?"
+   },
+   "t7f1302d6b9:ded-rela": {
+    "id": "t7f1302d6b9:ded-rela",
+    "reasoning": "deductive",
+    "knowledge": "relational",
+    "case": "t7f1302d6b9-1",
+    "situation": "The energy usage in a pumping installation is determined by the flow required.",
+    "question": "How does the required flow affect the energy usage in a pumping installation?"
+   },
+   "t7f1302d6b9:abd-fact": {
+    "id": "t7f1302d6b9:abd-fact",
+    "reasoning": "abductive",
+    "knowledge": "factual",
+    "case": "t7f1302d6b9-3",
+    "situation": "A worker's pump shows a slight temperature increase and isentropic compression after moving fluid.",
+    "question": "What specific measurement was taken to find this temperature increase?"
+   },
+   "t7f1302d6b9:abd-conc": {
+    "id": "t7f1302d6b9:abd-conc",
+    "reasoning": "abductive",
+    "knowledge": "conceptual",
+    "case": "t7f1302d6b9-1",
+    "situation": "A worker notices froth blocking a mineral plant pump and causing a sudden loss of prime.",
+    "question": "What explains why froth causes this specific blockage in conventional pumps?"
+   },
+   "t7f1302d6b9:abd-proc": {
+    "id": "t7f1302d6b9:abd-proc",
+    "reasoning": "abductive",
+    "knowledge": "procedural",
+    "case": "t7f1302d6b9-1",
+    "situation": "A worker sees air escaping to the back of the impeller in a pump.",
+    "question": "What method discharges the air after it reaches the back of the impeller?"
+   },
+   "t7f1302d6b9:abd-caus": {
+    "id": "t7f1302d6b9:abd-caus",
+    "reasoning": "abductive",
+    "knowledge": "causal",
+    "case": "t7f1302d6b9-3",
+    "situation": "A pump running on an electric motor causes fluid to gain both velocity and pressure rapidly.",
+    "question": "What makes the fluid gain velocity and pressure inside the impeller?"
+   },
+   "t7f1302d6b9:abd-rela": {
+    "id": "t7f1302d6b9:abd-rela",
+    "reasoning": "abductive",
+    "knowledge": "relational",
+    "case": "t7f1302d6b9-2",
+    "situation": "An engineer builds a boiler feedwater system and connects impellers in series to reach 21 megapascals.",
+    "question": "What explains the link between connecting impellers in series and achieving higher pressures?"
+   }
+  }
+ },
+ {
+  "request": "Inspecting electrical equipment in hazardous areas",
+  "build_seconds": 8.2,
+  "topic": {
+   "id": "t1e8c7db021",
+   "topic": "Inspecting electrical equipment in hazardous areas",
+   "cases": [
+    {
+     "id": "t1e8c7db021-1",
+     "topic": "Inspecting electrical equipment in hazardous areas",
+     "title": "Lock and Key Safety",
+     "mission": "Explain why personal locks prevent electrical equipment startup.",
+     "tag": "Safety",
+     "tool": null,
+     "scenario": "A worker finishes electrical maintenance and says, \"I will leave my padlock key on the desk so anyone can remove my lock and start the machine.\"",
+     "notes": [
+      "It requires that hazardous energy sources be isolated and rendered inoperative before work is started on the equipment in question.",
+      "The worker then holds the key for the lock, ensuring that only that worker can remove the lock and start the equipment.",
+      "The isolated power sources are then locked and a tag is placed on the lock identifying the worker and reason.",
+      "This prevents accidental startup of equipment while it is in a hazardous state or while a worker is in direct contact with it.",
+      "A person's lock and tag must only be removed by the individual who installed the lock and tag."
+     ],
+     "reading": {
+      "idea": [
+       "Lockout tagout keeps dangerous equipment shut off during maintenance.",
+       "Workers isolate power sources and apply physical locks.",
+       "Each worker keeps their own key to prevent accidental startup.",
+       "Only the worker who installed the lock should remove it."
+      ],
+      "example": "A technician places a red padlock on a circuit breaker and keeps the key in their pocket.",
+      "key_words": [
+       [
+        "Isolation",
+        "The removal of all energy sources from equipment"
+       ],
+       [
+        "Lockout",
+        "Using a lock to keep equipment in a safe off state"
+       ],
+       [
+        "Tagout",
+        "Placing a warning tag on a locked device"
+       ]
+      ],
+      "think": "Why is it important that only one worker holds the key to the lock?"
+     },
+     "knowledge": {
+      "nodes": [
+       {
+        "id": "n1",
+        "type": "factual",
+        "note": 0,
+        "label": "Isolate energy",
+        "quote": "It requires that hazardous energy sources be \"isolated and rendered inoperative\" before work is started on the equipment in question.",
+        "from": "Lockout–tagout"
+       },
+       {
+        "id": "n2",
+        "type": "conceptual",
+        "note": 1,
+        "label": "Hold the key",
+        "quote": "The worker then holds the key for the lock, ensuring that only that worker can remove the lock and start the equipment.",
+        "from": "Lockout–tagout"
+       },
+       {
+        "id": "n3",
+        "type": "procedural",
+        "note": 2,
+        "label": "Lock and tag",
+        "quote": "The isolated power sources are then locked and a tag is placed on the lock identifying the worker and reason the LOTO is placed on it.",
+        "from": "Lockout–tagout"
+       },
+       {
+        "id": "n4",
+        "type": "causal",
+        "note": 3,
+        "label": "Prevent startup",
+        "quote": "This prevents accidental startup of equipment while it is in a hazardous state or while a worker is in direct contact with it.",
+        "from": "Lockout–tagout"
+       },
+       {
+        "id": "n5",
+        "type": "strategic",
+        "note": 4,
+        "label": "Only worker removes",
+        "quote": "A person's lock and tag must only be removed by the individual who installed the lock and tag unless removal is accomplished under the direction of the employer.",
+        "from": "Lockout–tagout"
+       },
+       {
+        "id": "m1",
+        "type": "factual",
+        "text": "Disconnecting or making safe the equipment involves the removal of all energy sources and is known as isolation.",
+        "label": "Remove sources",
+        "quote": "Disconnecting or making safe the equipment involves the removal of all energy sources and is known as isolation.",
+        "from": "Lockout–tagout"
+       },
+       {
+        "id": "m2",
+        "type": "procedural",
+        "text": "The entire process can also be referred to as lock, tag, and try to confirm safety.",
+        "label": "Lock tag try",
+        "quote": "Emphasizing the last step, the entire process can also be referred to as lock, tag, and try.",
+        "from": "Lockout–tagout"
+       },
+       {
+        "id": "m3",
+        "type": "causal",
+        "text": "Leaving the key on a desk allows others to remove the lock and start the equipment too early.",
+        "label": "Key sharing risk"
+       }
+      ],
+      "edges": [
+       [
+        "n1",
+        "supports",
+        "m1"
+       ],
+       [
+        "n3",
+        "then",
+        "n2"
+       ],
+       [
+        "n2",
+        "causes",
+        "n4"
+       ],
+       [
+        "n4",
+        "leads_to",
+        "n5"
+       ],
+       [
+        "m3",
+        "weakens",
+        "n2"
+       ],
+       [
+        "m2",
+        "tests",
+        "n1"
+       ]
+      ]
+     },
+     "generated": true,
+     "source": {
+      "kind": "wikipedia",
+      "articles": [
+       {
+        "title": "Lockout–tagout",
+        "url": "https://en.wikipedia.org/wiki/Lockout%E2%80%93tagout"
+       }
+      ]
+     },
+     "model": {
+      "nodes": [
+       {
+        "id": "cause",
+        "why": "m3",
+        "text": "The worker leaves the key where anyone can access it.",
+        "parents": [],
+        "chances": [
+         {
+          "given": {},
+          "percent": 20
+         }
+        ]
+       },
+       {
+        "id": "sign1",
+        "why": "n4",
+        "text": "Another person opens the electrical panel.",
+        "parents": [
+         "cause"
+        ],
+        "chances": [
+         {
+          "given": {
+           "cause": true
+          },
+          "percent": 80
+         },
+         {
+          "given": {
+           "cause": false
+          },
+          "percent": 10
+         }
+        ]
+       },
+       {
+        "id": "sign2",
+        "why": "n1",
+        "text": "The machine starts while maintenance is active.",
+        "parents": [
+         "cause"
+        ],
+        "chances": [
+         {
+          "given": {
+           "cause": true
+          },
+          "percent": 75
+         },
+         {
+          "given": {
+           "cause": false
+          },
+          "percent": 5
+         }
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "cause",
+        "causes",
+        "sign1"
+       ],
+       [
+        "cause",
+        "causes",
+        "sign2"
+       ]
+      ],
+      "findings": [
+       {
+        "move": "deductive",
+        "target": "sign1",
+        "given": {
+         "cause": true
+        },
+        "label": "another person opens the electrical panel, when the worker leaves the key where anyone can access it",
+        "percent": 80
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {},
+        "label": "the worker leaves the key where anyone can access it, before seeing any sign",
+        "percent": 20
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": true
+        },
+        "label": "the worker leaves the key where anyone can access it, after seeing that another person opens the electrical panel",
+        "percent": 67
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": true,
+         "sign2": true
+        },
+        "label": "the worker leaves the key where anyone can access it, after seeing that another person opens the electrical panel and the machine starts while maintenance is active",
+        "percent": 97
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": false,
+         "sign2": false
+        },
+        "label": "the worker leaves the key where anyone can access it, when neither sign shows",
+        "percent": 1
+       }
+      ],
+      "lesson": "Seeing both signs moves the chance that the worker leaves the key where anyone can access it from 20% to 97%, and seeing neither moves it to 1%.",
+      "guessed": true,
+      "guess": {
+       "cause": {
+        "text": "The worker leaves the key where anyone can access it.",
+        "why": "m3",
+        "chance": 20
+       },
+       "signs": [
+        {
+         "text": "Another person opens the electrical panel.",
+         "why": "n4",
+         "if_cause": 80,
+         "if_not": 10
+        },
+        {
+         "text": "The machine starts while maintenance is active.",
+         "why": "n1",
+         "if_cause": 75,
+         "if_not": 5
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "source": {
+    "kind": "wikipedia",
+    "articles": [
+     {
+      "title": "Lockout–tagout",
+      "url": "https://en.wikipedia.org/wiki/Lockout%E2%80%93tagout"
+     }
+    ]
+   }
+  },
+  "problems": {
+   "Lock and Key Safety": [],
+   "topic": [
+    "only 1 cases kept"
+   ],
+   "skill check": []
+  },
+  "skill_seconds": 4.0,
+  "items": {
+   "t1e8c7db021:ind-fact": {
+    "id": "t1e8c7db021:ind-fact",
+    "reasoning": "inductive",
+    "knowledge": "factual",
+    "case": "t1e8c7db021-1",
+    "situation": "Worker Sam locked a panel at 8 AM, worker Mia locked a pump at 9 AM, and worker Lee locked a valve at 10 AM, with each person keeping their own key.",
+    "question": "What common fact do these 3 lockouts share about who holds the key?"
+   },
+   "t1e8c7db021:ind-conc": {
+    "id": "t1e8c7db021:ind-conc",
+    "reasoning": "inductive",
+    "knowledge": "conceptual",
+    "case": "t1e8c7db021-1",
+    "situation": "Sam secures a machine switch with a padlock, Mia attaches a safety tag to a breaker, and Lee ensures power isolation before touching any wires.",
+    "question": "What shared safety concept do these 3 actions demonstrate?"
+   },
+   "t1e8c7db021:ind-proc": {
+    "id": "t1e8c7db021:ind-proc",
+    "reasoning": "inductive",
+    "knowledge": "procedural",
+    "case": "t1e8c7db021-1",
+    "situation": "First Sam turns off the main breaker, then he attaches his personal padlock, and finally he tests the circuit with a meter to verify zero energy.",
+    "question": "What 3 step method do these actions outline for safe equipment isolation?"
+   },
+   "t1e8c7db021:ind-caus": {
+    "id": "t1e8c7db021:ind-caus",
+    "reasoning": "inductive",
+    "knowledge": "causal",
+    "case": "t1e8c7db021-1",
+    "situation": "Leaving a padlock on prevents accidental motor startup, tagging a switch stops coworkers from turning it on, and isolating power stops electrical shocks.",
+    "question": "What general cause and effect link appears in all 3 examples?"
+   },
+   "t1e8c7db021:ind-rela": {
+    "id": "t1e8c7db021:ind-rela",
+    "reasoning": "inductive",
+    "knowledge": "relational",
+    "case": "t1e8c7db021-1",
+    "situation": "When Sam adds 1 heavy lock, the risk of accidental startup drops to 0%, when he adds 2 locks, safety increases, and when no locks are used, risk is 100%.",
+    "question": "How does the number of locks relate to the safety level here?"
+   },
+   "t1e8c7db021:ded-fact": {
+    "id": "t1e8c7db021:ded-fact",
+    "reasoning": "deductive",
+    "knowledge": "factual",
+    "case": "t1e8c7db021-1",
+    "situation": "The safety rule states that only the worker who installed the lock can remove it, and Sam is currently the one who installed the lock.",
+    "question": "Who has the specific factual right to remove this lock?"
+   },
+   "t1e8c7db021:ded-conc": {
+    "id": "t1e8c7db021:ded-conc",
+    "reasoning": "deductive",
+    "knowledge": "conceptual",
+    "case": "t1e8c7db021-1",
+    "situation": "Hazardous energy isolation means rendering equipment completely inoperative, and Sam is working on a live 480 volt motor panel.",
+    "question": "What does isolation mean for this specific motor panel?"
+   },
+   "t1e8c7db021:ded-proc": {
+    "id": "t1e8c7db021:ded-proc",
+    "reasoning": "deductive",
+    "knowledge": "procedural",
+    "case": "t1e8c7db021-1",
+    "situation": "The procedure requires placing an identification tag on every lockout, and Sam is about to lock out a hazardous gas compressor.",
+    "question": "What exact steps must Sam follow with his tag right now?"
+   },
+   "t1e8c7db021:ded-caus": {
+    "id": "t1e8c7db021:ded-caus",
+    "reasoning": "deductive",
+    "knowledge": "causal",
+    "case": "t1e8c7db021-1",
+    "situation": "Locking out energy sources prevents accidental equipment startup, and Sam just placed his personal padlock on the main breaker.",
+    "question": "Why will this specific machine stay safely turned off?"
+   },
+   "t1e8c7db021:ded-rela": {
+    "id": "t1e8c7db021:ded-rela",
+    "reasoning": "deductive",
+    "knowledge": "relational",
+    "case": "t1e8c7db021-1",
+    "situation": "Safety rules state that as energy hazard levels increase, the required isolation strictness also increases, and Sam faces a high voltage hazard.",
+    "question": "How strict must Sam make his lockout procedure for this hazard?"
+   },
+   "t1e8c7db021:abd-fact": {
+    "id": "t1e8c7db021:abd-fact",
+    "reasoning": "abductive",
+    "knowledge": "factual",
+    "case": "t1e8c7db021-1",
+    "situation": "Sam finds a mysterious red padlock on the breaker box with no identification tag attached to it, even though rules require one.",
+    "question": "What fact about the lock owner is missing here?"
+   },
+   "t1e8c7db021:abd-conc": {
+    "id": "t1e8c7db021:abd-conc",
+    "reasoning": "abductive",
+    "knowledge": "conceptual",
+    "case": "t1e8c7db021-1",
+    "situation": "The machine started running suddenly while Sam was inspecting it, despite all workers claiming they followed safety protocols.",
+    "question": "What concept of energy control failure best explains this unexpected startup?"
+   },
+   "t1e8c7db021:abd-proc": {
+    "id": "t1e8c7db021:abd-proc",
+    "reasoning": "abductive",
+    "knowledge": "procedural",
+    "case": "t1e8c7db021-1",
+    "situation": "Sam found the motor running during his shift, but nobody knows which isolation step was skipped in the morning routine.",
+    "question": "What step in the isolation method was most likely missed?"
+   },
+   "t1e8c7db021:abd-caus": {
+    "id": "t1e8c7db021:abd-caus",
+    "reasoning": "abductive",
+    "knowledge": "causal",
+    "case": "t1e8c7db021-1",
+    "situation": "The circuit breaker tripped immediately after Sam locked out the panel, but the maintenance log shows no overload.",
+    "question": "What caused the breaker to trip based on these clues?"
+   },
+   "t1e8c7db021:abd-rela": {
+    "id": "t1e8c7db021:abd-rela",
+    "reasoning": "abductive",
+    "knowledge": "relational",
+    "case": "t1e8c7db021-1",
+    "situation": "Equipment vibration increased right after Sam added a second padlock to the control rack, puzzling the entire team.",
+    "question": "What could best explain the link between adding the lock and the vibration?"
+   }
+  }
+ },
+ {
+  "request": "The Monty Hall problem",
+  "build_seconds": 10.8,
+  "topic": {
+   "id": "t5912bb6ab0",
+   "topic": "The Monty Hall problem",
+   "cases": [
+    {
+     "id": "t5912bb6ab0-1",
+     "topic": "The Monty Hall problem",
+     "title": "Switch or Stay?",
+     "mission": "Understand why switching doors gives a higher probability.",
+     "tag": "Probability",
+     "tool": null,
+     "scenario": "You picked door 1 on a game show. The host opens door 3 to show a goat. Your friend says, \"It does not matter if you switch to door 2 because each closed door has a 50% chance.\"",
+     "notes": [
+      "By the standard assumptions, the switching strategy has a 67% probability of winning the car.",
+      "When the player first makes their choice, there is a 67% chance that the car is behind one of the doors not chosen.",
+      "This probability does not change after the host reveals a goat behind one of the unchosen doors.",
+      "Switching doors is a different action from choosing between the two remaining doors at random.",
+      "The host must always open a door to reveal a goat and never the car."
+     ],
+     "reading": {
+      "idea": [
+       "You choose one of three doors on a game show.",
+       "The host opens another door to reveal a goat.",
+       "The host always knows where the car is hidden.",
+       "Switching your choice doubles your chance of winning."
+      ],
+      "example": "A contestant picks door 1, the host opens door 3 to show a goat, and the contestant switches to door 2.",
+      "key_words": [
+       [
+        "probability",
+        "the chance that something will happen"
+       ],
+       [
+        "strategy",
+        "a plan of action designed to achieve a goal"
+       ],
+       [
+        "assumption",
+        "a thing that is accepted as true without proof"
+       ]
+      ],
+      "think": "Why does the unchosen door get a higher probability when the host opens a goat door?"
+     },
+     "knowledge": {
+      "nodes": [
+       {
+        "id": "n1",
+        "type": "factual",
+        "note": 0,
+        "label": "Switching wins 67%",
+        "quote": "the switching strategy has a 67% probability of winning the car",
+        "from": "Monty Hall problem"
+       },
+       {
+        "id": "n2",
+        "type": "causal",
+        "note": 1,
+        "label": "Initial unchosen 67%",
+        "quote": "there is a 67% chance that the car is behind one of the doors not chosen",
+        "from": "Monty Hall problem"
+       },
+       {
+        "id": "n3",
+        "type": "epistemic",
+        "note": 2,
+        "label": "Probability stays same",
+        "quote": "This probability does not change after the host reveals a goat behind one of the unchosen doors",
+        "from": "Monty Hall problem"
+       },
+       {
+        "id": "n4",
+        "type": "procedural",
+        "note": 3,
+        "label": "Switching uses info",
+        "quote": "switching doors is a different action from choosing between the two remaining doors at random, as the former action uses the previous information",
+        "from": "Monty Hall problem"
+       },
+       {
+        "id": "n5",
+        "type": "factual",
+        "note": 4,
+        "label": "Host reveals goat",
+        "quote": "The host must always open a door to reveal a goat and never the car",
+        "from": "Monty Hall problem"
+       },
+       {
+        "id": "m1",
+        "type": "factual",
+        "text": "The strategy of keeping the initial choice has only a 33% probability of winning.",
+        "label": "Staying wins 33%",
+        "quote": "the strategy of keeping the initial choice has only a 33% probability",
+        "from": "Monty Hall problem"
+       },
+       {
+        "id": "m2",
+        "type": "causal",
+        "text": "The host opened door depends on the player initial choice, so the assumption of independence does not hold.",
+        "label": "Not independent",
+        "quote": "The host-opened door depends on the player's initial choice, so the assumption of independence does not hold",
+        "from": "Monty Hall problem"
+       }
+      ],
+      "edges": [
+       [
+        "n1",
+        "supports",
+        "m1"
+       ],
+       [
+        "n2",
+        "causes",
+        "n3"
+       ],
+       [
+        "n3",
+        "leads_to",
+        "n4"
+       ],
+       [
+        "n4",
+        "supports",
+        "n1"
+       ],
+       [
+        "n5",
+        "causes",
+        "n2"
+       ],
+       [
+        "m2",
+        "weakens",
+        "n3"
+       ]
+      ]
+     },
+     "generated": true,
+     "source": {
+      "kind": "wikipedia",
+      "articles": [
+       {
+        "title": "Monty Hall problem",
+        "url": "https://en.wikipedia.org/wiki/Monty_Hall_problem"
+       }
+      ]
+     },
+     "model": {
+      "nodes": [
+       {
+        "id": "cause",
+        "why": "n2",
+        "text": "The car is behind one of the unchosen doors.",
+        "parents": [],
+        "chances": [
+         {
+          "given": {},
+          "percent": 67
+         }
+        ]
+       },
+       {
+        "id": "sign1",
+        "why": "n5",
+        "text": "The host reveals a goat in an unchosen door.",
+        "parents": [
+         "cause"
+        ],
+        "chances": [
+         {
+          "given": {
+           "cause": true
+          },
+          "percent": 99
+         },
+         {
+          "given": {
+           "cause": false
+          },
+          "percent": 50
+         }
+        ]
+       },
+       {
+        "id": "sign2",
+        "why": "n1",
+        "text": "Switching leads to winning the car.",
+        "parents": [
+         "cause"
+        ],
+        "chances": [
+         {
+          "given": {
+           "cause": true
+          },
+          "percent": 67
+         },
+         {
+          "given": {
+           "cause": false
+          },
+          "percent": 33
+         }
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "cause",
+        "causes",
+        "sign1"
+       ],
+       [
+        "cause",
+        "causes",
+        "sign2"
+       ]
+      ],
+      "findings": [
+       {
+        "move": "deductive",
+        "target": "sign1",
+        "given": {
+         "cause": true
+        },
+        "label": "the host reveals a goat in an unchosen door, when the car is behind one of the unchosen doors",
+        "percent": 99
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {},
+        "label": "the car is behind one of the unchosen doors, before seeing any sign",
+        "percent": 67
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": true
+        },
+        "label": "the car is behind one of the unchosen doors, after seeing that the host reveals a goat in an unchosen door",
+        "percent": 80
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": true,
+         "sign2": true
+        },
+        "label": "the car is behind one of the unchosen doors, after seeing that the host reveals a goat in an unchosen door and switching leads to winning the car",
+        "percent": 89
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": false,
+         "sign2": false
+        },
+        "label": "the car is behind one of the unchosen doors, when neither sign shows",
+        "percent": 2
+       }
+      ],
+      "lesson": "Seeing both signs moves the chance that the car is behind one of the unchosen doors from 67% to 89%, and seeing neither moves it to 2%.",
+      "guessed": true,
+      "guess": {
+       "cause": {
+        "text": "The car is behind one of the unchosen doors.",
+        "why": "n2",
+        "chance": 67
+       },
+       "signs": [
+        {
+         "text": "The host reveals a goat in an unchosen door.",
+         "why": "n5",
+         "if_cause": 99,
+         "if_not": 50
+        },
+        {
+         "text": "Switching leads to winning the car.",
+         "why": "n1",
+         "if_cause": 67,
+         "if_not": 33
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "t5912bb6ab0-2",
+     "topic": "The Monty Hall problem",
+     "title": "A Million Doors",
+     "mission": "See how large numbers make probability easier to grasp.",
+     "tag": "Scale",
+     "tool": null,
+     "scenario": "You pick one door out of 1,000,000 doors. The host opens 999,998 goat doors, leaving one closed door. Your friend says, \"It is still 50/50 between the two remaining doors.\"",
+     "notes": [
+      "Suppose there are a million doors, and you pick door 1.",
+      "The host, who knows what is behind the doors, opens them all except door 777,777.",
+      "On average, in 999,999 times out of 1,000,000, the remaining door will contain the prize.",
+      "When the number of options is increased to more than 7, people tend to switch more often.",
+      "Most contestants still incorrectly judge the probability of success to be 50% even with many doors."
+     ],
+     "reading": {
+      "idea": [
+       "Imagine a game with one million doors instead of three.",
+       "You choose one door with a tiny chance of winning.",
+       "The host opens almost all the other doors to help you.",
+       "The single remaining unchosen door holds almost all the probability."
+      ],
+      "example": "A player picks door 1 out of a million, and the host opens every other door except door 777,777.",
+      "key_words": [
+       [
+        "average",
+        "a number expressing the typical value in a set of data"
+       ],
+       [
+        "option",
+        "a thing that is or may be chosen"
+       ],
+       [
+        "probability",
+        "the likelihood of an event happening"
+       ]
+      ],
+      "think": "Why does increasing the number of doors make the right choice feel more obvious?"
+     },
+     "knowledge": {
+      "nodes": [
+       {
+        "id": "n1",
+        "type": "procedural",
+        "note": 0,
+        "label": "Million doors setup"
+       },
+       {
+        "id": "n2",
+        "type": "procedural",
+        "note": 1,
+        "label": "Host opens most"
+       },
+       {
+        "id": "n3",
+        "type": "factual",
+        "note": 2,
+        "label": "Remaining has prize",
+        "quote": "in 999,999 times out of 1,000,000, the remaining door will contain the prize",
+        "from": "Monty Hall problem"
+       },
+       {
+        "id": "n4",
+        "type": "factual",
+        "note": 3,
+        "label": "More switches",
+        "quote": "when the number of options is increased to more than 7 people tend to switch more often",
+        "from": "Monty Hall problem"
+       },
+       {
+        "id": "n5",
+        "type": "epistemic",
+        "note": 4,
+        "label": "Still think 50%",
+        "quote": "most contestants still incorrectly judge the probability of success to be 50%",
+        "from": "Monty Hall problem"
+       },
+       {
+        "id": "m1",
+        "type": "strategic",
+        "text": "Intuitively, the player should ask how likely it is that they managed to pick the right one initially.",
+        "label": "Initial pick check",
+        "quote": "the player should ask how likely it is that, given a million doors, they managed to pick the right one initially",
+        "from": "Monty Hall problem"
+       },
+       {
+        "id": "m2",
+        "type": "epistemic",
+        "text": "Most readers of Savant column refused to believe switching is beneficial and rejected her explanation.",
+        "label": "Readers refuse",
+        "quote": "Many readers of Savant's column refused to believe switching is beneficial",
+        "from": "Monty Hall problem"
+       },
+       {
+        "id": "m3",
+        "type": "factual",
+        "text": "Paul Erdos, one of the most prolific mathematicians, remained unconvinced until shown a computer simulation.",
+        "label": "Mathematician doubtful",
+        "quote": "Paul Erdős, one of the most prolific mathematicians in history, remained unconvinced",
+        "from": "Monty Hall problem"
+       }
+      ],
+      "edges": [
+       [
+        "n1",
+        "then",
+        "n2"
+       ],
+       [
+        "n2",
+        "causes",
+        "n3"
+       ],
+       [
+        "n3",
+        "supports",
+        "m1"
+       ],
+       [
+        "n4",
+        "leads_to",
+        "n5"
+       ],
+       [
+        "n5",
+        "supports",
+        "m2"
+       ],
+       [
+        "m1",
+        "supports",
+        "n3"
+       ],
+       [
+        "m3",
+        "supports",
+        "m2"
+       ]
+      ]
+     },
+     "generated": true,
+     "source": {
+      "kind": "wikipedia",
+      "articles": [
+       {
+        "title": "Monty Hall problem",
+        "url": "https://en.wikipedia.org/wiki/Monty_Hall_problem"
+       }
+      ]
+     },
+     "model": {
+      "nodes": [
+       {
+        "id": "cause",
+        "why": "n3",
+        "text": "Your initial door choice was wrong.",
+        "parents": [],
+        "chances": [
+         {
+          "given": {},
+          "percent": 99
+         }
+        ]
+       },
+       {
+        "id": "sign1",
+        "why": "n2",
+        "text": "The host leaves only one other door closed.",
+        "parents": [
+         "cause"
+        ],
+        "chances": [
+         {
+          "given": {
+           "cause": true
+          },
+          "percent": 99
+         },
+         {
+          "given": {
+           "cause": false
+          },
+          "percent": 1
+         }
+        ]
+       },
+       {
+        "id": "sign2",
+        "why": "n3",
+        "text": "Switching wins the prize.",
+        "parents": [
+         "cause"
+        ],
+        "chances": [
+         {
+          "given": {
+           "cause": true
+          },
+          "percent": 99
+         },
+         {
+          "given": {
+           "cause": false
+          },
+          "percent": 1
+         }
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "cause",
+        "causes",
+        "sign1"
+       ],
+       [
+        "cause",
+        "causes",
+        "sign2"
+       ]
+      ],
+      "findings": [
+       {
+        "move": "deductive",
+        "target": "sign1",
+        "given": {
+         "cause": true
+        },
+        "label": "the host leaves only one other door closed, when your initial door choice was wrong",
+        "percent": 99
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {},
+        "label": "your initial door choice was wrong, before seeing any sign",
+        "percent": 99
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": true
+        },
+        "label": "your initial door choice was wrong, after seeing that the host leaves only one other door closed",
+        "percent": 99
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": true,
+         "sign2": true
+        },
+        "label": "your initial door choice was wrong, after seeing that the host leaves only one other door closed and switching wins the prize",
+        "percent": 99
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": false,
+         "sign2": false
+        },
+        "label": "your initial door choice was wrong, when neither sign shows",
+        "percent": 1
+       }
+      ],
+      "lesson": "Seeing both signs moves the chance that your initial door choice was wrong from 99% to 99%, and seeing neither moves it to 1%.",
+      "guessed": true,
+      "guess": {
+       "cause": {
+        "text": "Your initial door choice was wrong.",
+        "why": "n3",
+        "chance": 99
+       },
+       "signs": [
+        {
+         "text": "The host leaves only one other door closed.",
+         "why": "n2",
+         "if_cause": 99,
+         "if_not": 1
+        },
+        {
+         "text": "Switching wins the prize.",
+         "why": "n3",
+         "if_cause": 99,
+         "if_not": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "t5912bb6ab0-3",
+     "topic": "The Monty Hall problem",
+     "title": "Counterintuitive Truth",
+     "mission": "Recognize why correct math can feel completely wrong.",
+     "tag": "Paradox",
+     "tool": null,
+     "scenario": "Your teacher explains the correct math proving you should switch doors. Your classmate says, \"That answer is absurd and goes against common sense, so it must be wrong.\"",
+     "notes": [
+      "The problem is a paradox of the veridical type because the solution is counterintuitive.",
+      "Approximately 10,000 readers, including nearly 1,000 with PhDs, wrote to call Savant wrong.",
+      "Even when given explanations and formal mathematical proofs, many people still did not accept switching.",
+      "No other statistical puzzle comes so close to fooling all the people all the time.",
+      "Pigeons rapidly learn to always switch, unlike humans who overthink the problem."
+     ],
+     "reading": {
+      "idea": [
+       "Some true mathematical answers feel completely wrong to our brains.",
+       "Even brilliant experts often reject correct probability solutions.",
+       "People rely on intuition instead of checking the actual rules.",
+       "Simple simulations can help prove what math shows."
+      ],
+      "example": "A mathematician refuses to believe a probability result until a computer test proves it is true.",
+      "key_words": [
+       [
+        "paradox",
+        "a statement that seems absurd but may be true"
+       ],
+       [
+        "counterintuitive",
+        "contrary to intuition or common-sense expectation"
+       ],
+       [
+        "intuition",
+        "the ability to understand something instinctively"
+       ]
+      ],
+      "think": "Why do smart people struggle to accept simple probability facts?"
+     },
+     "knowledge": {
+      "nodes": [
+       {
+        "id": "n1",
+        "type": "conceptual",
+        "note": 0,
+        "label": "Veridical paradox",
+        "quote": "The problem is a paradox of the veridical type, because the solution is so counterintuitive",
+        "from": "Monty Hall problem"
+       },
+       {
+        "id": "n2",
+        "type": "factual",
+        "note": 1,
+        "label": "Experts disagreed",
+        "quote": "approximately 10,000 readers, including nearly 1,000 with PhDs, wrote to the magazine, most of them calling Savant wrong",
+        "from": "Monty Hall problem"
+       },
+       {
+        "id": "n3",
+        "type": "epistemic",
+        "note": 2,
+        "label": "Rejecting proof",
+        "quote": "Even when given explanations, simulations, and formal mathematical proofs, many people still did not accept",
+        "from": "Monty Hall problem"
+       },
+       {
+        "id": "n4",
+        "type": "factual",
+        "note": 3,
+        "label": "Fooling everyone",
+        "quote": "No other statistical puzzle comes so close to fooling all the people all the time",
+        "from": "Monty Hall problem"
+       },
+       {
+        "id": "n5",
+        "type": "factual",
+        "note": 4,
+        "label": "Humans vs pigeons",
+        "quote": "Pigeons repeatedly exposed to the problem rapidly learn to always switch, unlike humans",
+        "from": "Monty Hall problem"
+       },
+       {
+        "id": "m1",
+        "type": "factual",
+        "text": "Mathematician Paul Erdos remained unconvinced until he was shown a computer simulation.",
+        "label": "Simulation needed",
+        "quote": "Erdős, one of the most prolific mathematicians in history, remained unconvinced until he was shown a computer simulation",
+        "from": "Monty Hall problem"
+       },
+       {
+        "id": "m2",
+        "type": "factual",
+        "text": "Cognitive psychologist Massimo Piattelli-Palmarini noted that even Nobel physicists systematically give the wrong answer.",
+        "label": "Nobel physicists wrong",
+        "quote": "even Nobel physicists systematically give the wrong answer, and that they insist on it",
+        "from": "Monty Hall problem"
+       },
+       {
+        "id": "m3",
+        "type": "causal",
+        "text": "Some confusion was caused by readers not realizing they were supposed to assume the host must always reveal a goat.",
+        "label": "Rule confusion",
+        "quote": "some confusion was caused by some readers' not realizing they were supposed to assume that the host must always reveal a goat",
+        "from": "Monty Hall problem"
+       }
+      ],
+      "edges": [
+       [
+        "n1",
+        "supports",
+        "n2"
+       ],
+       [
+        "n2",
+        "then",
+        "n3"
+       ],
+       [
+        "n3",
+        "supports",
+        "n4"
+       ],
+       [
+        "n4",
+        "leads_to",
+        "n5"
+       ],
+       [
+        "n5",
+        "supports",
+        "m1"
+       ],
+       [
+        "m1",
+        "supports",
+        "m2"
+       ],
+       [
+        "m3",
+        "weakens",
+        "n3"
+       ]
+      ]
+     },
+     "generated": true,
+     "source": {
+      "kind": "wikipedia",
+      "articles": [
+       {
+        "title": "Monty Hall problem",
+        "url": "https://en.wikipedia.org/wiki/Monty_Hall_problem"
+       }
+      ]
+     },
+     "model": {
+      "nodes": [
+       {
+        "id": "cause",
+        "why": "n4",
+        "text": "Human intuition struggles with conditional probability rules.",
+        "parents": [],
+        "chances": [
+         {
+          "given": {},
+          "percent": 85
+         }
+        ]
+       },
+       {
+        "id": "sign1",
+        "why": "n2",
+        "text": "Smart people reject correct mathematical proofs.",
+        "parents": [
+         "cause"
+        ],
+        "chances": [
+         {
+          "given": {
+           "cause": true
+          },
+          "percent": 90
+         },
+         {
+          "given": {
+           "cause": false
+          },
+          "percent": 20
+         }
+        ]
+       },
+       {
+        "id": "sign2",
+        "why": "n3",
+        "text": "People insist the odds are 50/50.",
+        "parents": [
+         "cause"
+        ],
+        "chances": [
+         {
+          "given": {
+           "cause": true
+          },
+          "percent": 85
+         },
+         {
+          "given": {
+           "cause": false
+          },
+          "percent": 15
+         }
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "cause",
+        "causes",
+        "sign1"
+       ],
+       [
+        "cause",
+        "causes",
+        "sign2"
+       ]
+      ],
+      "findings": [
+       {
+        "move": "deductive",
+        "target": "sign1",
+        "given": {
+         "cause": true
+        },
+        "label": "smart people reject correct mathematical proofs, when human intuition struggles with conditional probability rules",
+        "percent": 90
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {},
+        "label": "human intuition struggles with conditional probability rules, before seeing any sign",
+        "percent": 85
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": true
+        },
+        "label": "human intuition struggles with conditional probability rules, after seeing that smart people reject correct mathematical proofs",
+        "percent": 96
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": true,
+         "sign2": true
+        },
+        "label": "human intuition struggles with conditional probability rules, after seeing that smart people reject correct mathematical proofs and people insist the odds are 50/50",
+        "percent": 99
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": false,
+         "sign2": false
+        },
+        "label": "human intuition struggles with conditional probability rules, when neither sign shows",
+        "percent": 11
+       }
+      ],
+      "lesson": "Seeing both signs moves the chance that human intuition struggles with conditional probability rules from 85% to 99%, and seeing neither moves it to 11%.",
+      "guessed": true,
+      "guess": {
+       "cause": {
+        "text": "Human intuition struggles with conditional probability rules.",
+        "why": "n4",
+        "chance": 85
+       },
+       "signs": [
+        {
+         "text": "Smart people reject correct mathematical proofs.",
+         "why": "n2",
+         "if_cause": 90,
+         "if_not": 20
+        },
+        {
+         "text": "People insist the odds are 50/50.",
+         "why": "n3",
+         "if_cause": 85,
+         "if_not": 15
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "source": {
+    "kind": "wikipedia",
+    "articles": [
+     {
+      "title": "Monty Hall problem",
+      "url": "https://en.wikipedia.org/wiki/Monty_Hall_problem"
+     }
+    ]
+   }
+  },
+  "problems": {
+   "Switch or Stay?": [
+    "scenario has 38 words (asked 35)",
+    "graph lacks ['conceptual']"
+   ],
+   "A Million Doors": [
+    "scenario: maybe a fraction ('50/50')",
+    "graph lacks ['causal', 'conceptual']"
+   ],
+   "Counterintuitive Truth": [
+    "graph lacks ['procedural']"
+   ],
+   "skill check": [
+    "1 of 15 pairs missing ['deductive-factual']"
+   ]
+  },
+  "skill_seconds": 4.0,
+  "items": {
+   "t5912bb6ab0:ind-fact": {
+    "id": "t5912bb6ab0:ind-fact",
+    "reasoning": "inductive",
+    "knowledge": "factual",
+    "case": "t5912bb6ab0-1",
+    "situation": "In game 1, switching won 67% of the time. In game 2 with a million doors, the remaining door won 99% of the time. In game 3, pigeons learned to always switch.",
+    "question": "What do these 3 game results suggest about winning by switching doors?"
+   },
+   "t5912bb6ab0:ind-conc": {
+    "id": "t5912bb6ab0:ind-conc",
+    "reasoning": "inductive",
+    "knowledge": "conceptual",
+    "case": "t5912bb6ab0-3",
+    "situation": "PhD holders wrote to argue against the math, smart readers called the solution wrong, and adults overthought simple game rules.",
+    "question": "What common human idea about logic do these 3 reactions show?"
+   },
+   "t5912bb6ab0:ind-proc": {
+    "id": "t5912bb6ab0:ind-proc",
+    "reasoning": "inductive",
+    "knowledge": "procedural",
+    "case": "t5912bb6ab0-1",
+    "situation": "You pick a door, the host opens a goat door, and you change your choice. Your friend does the same steps in 3 separate TV shows.",
+    "question": "What steps do these 3 game shows share for playing the puzzle?"
+   },
+   "t5912bb6ab0:ind-caus": {
+    "id": "t5912bb6ab0:ind-caus",
+    "reasoning": "inductive",
+    "knowledge": "causal",
+    "case": "t5912bb6ab0-2",
+    "situation": "When you have 3 doors, switching gives a 67% chance. When you have 1,000,000 doors, switching gives a 99% chance.",
+    "question": "What makes the chance of winning go up as doors increase?"
+   },
+   "t5912bb6ab0:ind-rela": {
+    "id": "t5912bb6ab0:ind-rela",
+    "reasoning": "inductive",
+    "knowledge": "relational",
+    "case": "t5912bb6ab0-2",
+    "situation": "In a 3 door game, unchosen doors start with a 67% share. In a 1,000,000 door game, unchosen doors start with a 99% share.",
+    "question": "How does the starting share of the unchosen doors link to total doors?"
+   },
+   "t5912bb6ab0:ded-conc": {
+    "id": "t5912bb6ab0:ded-conc",
+    "reasoning": "deductive",
+    "knowledge": "conceptual",
+    "case": "t5912bb6ab0-3",
+    "situation": "The puzzle is a veridical paradox because the correct mathematical solution sounds totally absurd to human intuition.",
+    "question": "Why is this math puzzle defined as a veridical paradox?"
+   },
+   "t5912bb6ab0:ded-proc": {
+    "id": "t5912bb6ab0:ded-proc",
+    "reasoning": "deductive",
+    "knowledge": "procedural",
+    "case": "t5912bb6ab0-1",
+    "situation": "The host must always open an unchosen door to reveal a goat before you decide to switch.",
+    "question": "What step must the host take right after you pick your door?"
+   },
+   "t5912bb6ab0:ded-caus": {
+    "id": "t5912bb6ab0:ded-caus",
+    "reasoning": "deductive",
+    "knowledge": "causal",
+    "case": "t5912bb6ab0-2",
+    "situation": "The host knows where the prize is and leaves only one closed door out of 1,000,000 doors.",
+    "question": "Why does the remaining door hold the prize 99% of the time?"
+   },
+   "t5912bb6ab0:ded-rela": {
+    "id": "t5912bb6ab0:ded-rela",
+    "reasoning": "deductive",
+    "knowledge": "relational",
+    "case": "t5912bb6ab0-1",
+    "situation": "The initial choice has a 33% chance, leaving the remaining unchosen doors with a 67% chance.",
+    "question": "How does your first choice relate to the probability of the other doors?"
+   },
+   "t5912bb6ab0:abd-fact": {
+    "id": "t5912bb6ab0:abd-fact",
+    "reasoning": "abductive",
+    "knowledge": "factual",
+    "case": "t5912bb6ab0-3",
+    "situation": "Nearly 1,000 people with PhDs wrote letters to claim the correct math solution was totally wrong.",
+    "question": "What could best explain why educated experts rejected the proven math?"
+   },
+   "t5912bb6ab0:abd-conc": {
+    "id": "t5912bb6ab0:abd-conc",
+    "reasoning": "abductive",
+    "knowledge": "conceptual",
+    "case": "t5912bb6ab0-3",
+    "situation": "Pigeons rapidly learned to always switch doors, while humans struggled and argued against the simple logic.",
+    "question": "What could best explain why animals mastered this puzzle faster than humans?"
+   },
+   "t5912bb6ab0:abd-proc": {
+    "id": "t5912bb6ab0:abd-proc",
+    "reasoning": "abductive",
+    "knowledge": "procedural",
+    "case": "t5912bb6ab0-2",
+    "situation": "Contestants faced 1,000,000 doors, yet most people still guessed it was a 50% chance to win.",
+    "question": "What could explain why players failed to use the new door count?"
+   },
+   "t5912bb6ab0:abd-caus": {
+    "id": "t5912bb6ab0:abd-caus",
+    "reasoning": "abductive",
+    "knowledge": "causal",
+    "case": "t5912bb6ab0-1",
+    "situation": "Your friend insists the odds are 50% after the host opens a goat door, ignoring the start.",
+    "question": "What could explain why your friend thinks the odds reset to 50%?"
+   },
+   "t5912bb6ab0:abd-rela": {
+    "id": "t5912bb6ab0:abd-rela",
+    "reasoning": "abductive",
+    "knowledge": "relational",
+    "case": "t5912bb6ab0-2",
+    "situation": "People incorrectly judge success as 50% even when the total number of doors grows into the millions.",
+    "question": "What could explain why human guesses stay fixed despite massive changes in doors?"
+   }
+  }
+ },
+ {
+  "request": "How photosynthesis works",
+  "refused": "The topic could not be built, so please try again.",
+  "seconds": 8.4
+ },
+ {
+  "request": "Is euthanasia ever right?",
+  "build_seconds": 9.5,
+  "topic": {
+   "id": "t5b440ac27e",
+   "topic": "Understanding the ethics and definitions of euthanasia",
+   "cases": [
+    {
+     "id": "t5b440ac27e-1",
+     "topic": "Understanding the ethics and definitions of euthanasia",
+     "title": "Voluntary choice or murder?",
+     "mission": "Distinguish voluntary euthanasia from non-voluntary forms.",
+     "tag": "Conceptual",
+     "tool": null,
+     "scenario": "A patient asks a doctor to end their suffering. A family member says, \"It is just mercy, so do it without asking again.\"",
+     "notes": [
+      "Voluntary euthanasia is when a person wishes to have their life ended and is legal in a growing number of countries.",
+      "Medicalized killing of a person without the person's consent is not euthanasia because it is murder.",
+      "Involuntary euthanasia is done without asking for consent or against the patient's will and is illegal in all countries.",
+      "A doctor checks the patient's clear request, then ensures the consent is fully informed before proceeding.",
+      "The patient must give valid consent because respect for autonomy is central to voluntary euthanasia."
+     ],
+     "reading": {
+      "idea": [
+       "Euthanasia means ending life to stop pain.",
+       "Voluntary euthanasia requires clear consent from the patient.",
+       "Doing this without consent is treated as murder.",
+       "Different laws apply in different countries."
+      ],
+      "example": "A patient signs a form to request voluntary euthanasia to stop severe pain.",
+      "key_words": [
+       [
+        "consent",
+        "agreement given by a person"
+       ],
+       [
+        "voluntary",
+        "done by choice"
+       ]
+      ],
+      "think": "Why is consent important when defining euthanasia?"
+     },
+     "knowledge": {
+      "nodes": [
+       {
+        "id": "n1",
+        "type": "factual",
+        "note": 0,
+        "label": "Voluntary choice",
+        "quote": "Voluntary euthanasia is when a person wishes to have their life ended and is legal in a growing number of countries.",
+        "from": "Euthanasia"
+       },
+       {
+        "id": "n2",
+        "type": "conceptual",
+        "note": 1,
+        "label": "Consent needed"
+       },
+       {
+        "id": "n3",
+        "type": "factual",
+        "note": 2,
+        "label": "Involuntary illegal",
+        "quote": "Involuntary euthanasia, which is done without asking for consent or against the patient's will, is illegal in all countries",
+        "from": "Euthanasia"
+       },
+       {
+        "id": "n4",
+        "type": "procedural",
+        "note": 3,
+        "label": "Check consent",
+        "quote": "Voluntary euthanasia is conducted with the consent of the patient.",
+        "from": "Euthanasia"
+       },
+       {
+        "id": "n5",
+        "type": "causal",
+        "note": 4,
+        "label": "Autonomy matters",
+        "quote": "Voluntary euthanasia is conducted with the consent of the patient.",
+        "from": "Euthanasia"
+       },
+       {
+        "id": "m1",
+        "type": "factual",
+        "text": "Non-voluntary euthanasia occurs when a patient's consent is unavailable, such as when they are in a comatose state.",
+        "label": "No consent available",
+        "quote": "Non-voluntary euthanasia occurs when a patient's consent is unavailable, (e.g., comatose or under a persistent-vegetative state",
+        "from": "Euthanasia"
+       },
+       {
+        "id": "m2",
+        "type": "conceptual",
+        "text": "The agent must have the clear intention to relieve intractable suffering for the act to be euthanasia.",
+        "label": "Intention to relieve",
+        "quote": "a deliberate intervention undertaken with the express intention of ending a life to relieve intractable suffering",
+        "from": "Euthanasia"
+       },
+       {
+        "id": "m3",
+        "type": "procedural",
+        "text": "Assess the patient's mental state, then verify if they gave explicit consent.",
+        "label": "Verify state",
+        "quote": "Voluntary euthanasia is conducted with the consent of the patient.",
+        "from": "Euthanasia"
+       }
+      ],
+      "edges": [
+       [
+        "n1",
+        "supports",
+        "n2"
+       ],
+       [
+        "n2",
+        "leads_to",
+        "n3"
+       ],
+       [
+        "n4",
+        "then",
+        "n5"
+       ],
+       [
+        "m1",
+        "weakens",
+        "n2"
+       ],
+       [
+        "m2",
+        "supports",
+        "n1"
+       ],
+       [
+        "m3",
+        "tests",
+        "n4"
+       ]
+      ]
+     },
+     "generated": true,
+     "source": {
+      "kind": "wikipedia",
+      "articles": [
+       {
+        "title": "Euthanasia",
+        "url": "https://en.wikipedia.org/wiki/Euthanasia"
+       }
+      ]
+     },
+     "heuristics": {
+      "root": "q1",
+      "nodes": [
+       {
+        "id": "q1",
+        "kind": "question",
+        "text": "Did the patient give clear consent?",
+        "why": "n2"
+       },
+       {
+        "id": "d1",
+        "kind": "decision",
+        "text": "Treat the act as voluntary euthanasia.",
+        "why": "n1"
+       },
+       {
+        "id": "d2",
+        "kind": "decision",
+        "text": "Reject the act as unlawful since consent is missing.",
+        "why": "n2"
+       }
+      ],
+      "edges": [
+       [
+        "q1",
+        "yes",
+        "d1"
+       ],
+       [
+        "q1",
+        "no",
+        "d2"
+       ]
+      ]
+     },
+     "model": {
+      "nodes": [
+       {
+        "id": "cause",
+        "why": "n1",
+        "text": "The patient gave clear voluntary consent.",
+        "parents": [],
+        "chances": [
+         {
+          "given": {},
+          "percent": 60
+         }
+        ]
+       },
+       {
+        "id": "sign1",
+        "why": "n4",
+        "text": "The patient signed a formal request document.",
+        "parents": [
+         "cause"
+        ],
+        "chances": [
+         {
+          "given": {
+           "cause": true
+          },
+          "percent": 80
+         },
+         {
+          "given": {
+           "cause": false
+          },
+          "percent": 10
+         }
+        ]
+       },
+       {
+        "id": "sign2",
+        "why": "n5",
+        "text": "Family members confirm the patient's explicit wish.",
+        "parents": [
+         "cause"
+        ],
+        "chances": [
+         {
+          "given": {
+           "cause": true
+          },
+          "percent": 70
+         },
+         {
+          "given": {
+           "cause": false
+          },
+          "percent": 20
+         }
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "cause",
+        "causes",
+        "sign1"
+       ],
+       [
+        "cause",
+        "causes",
+        "sign2"
+       ]
+      ],
+      "findings": [
+       {
+        "move": "deductive",
+        "target": "sign1",
+        "given": {
+         "cause": true
+        },
+        "label": "the patient signed a formal request document, when the patient gave clear voluntary consent",
+        "percent": 80
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {},
+        "label": "the patient gave clear voluntary consent, before seeing any sign",
+        "percent": 60
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": true
+        },
+        "label": "the patient gave clear voluntary consent, after seeing that the patient signed a formal request document",
+        "percent": 92
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": true,
+         "sign2": true
+        },
+        "label": "the patient gave clear voluntary consent, after seeing that the patient signed a formal request document and family members confirm the patient's explicit wish",
+        "percent": 98
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": false,
+         "sign2": false
+        },
+        "label": "the patient gave clear voluntary consent, when neither sign shows",
+        "percent": 11
+       }
+      ],
+      "lesson": "Seeing both signs moves the chance that the patient gave clear voluntary consent from 60% to 98%, and seeing neither moves it to 11%.",
+      "guessed": true,
+      "guess": {
+       "cause": {
+        "text": "The patient gave clear voluntary consent.",
+        "why": "n1",
+        "chance": 60
+       },
+       "signs": [
+        {
+         "text": "The patient signed a formal request document.",
+         "why": "n4",
+         "if_cause": 80,
+         "if_not": 10
+        },
+        {
+         "text": "Family members confirm the patient's explicit wish.",
+         "why": "n5",
+         "if_cause": 70,
+         "if_not": 20
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "t5b440ac27e-2",
+     "topic": "Understanding the ethics and definitions of euthanasia",
+     "title": "Active or passive act?",
+     "mission": "Understand the difference between active and passive euthanasia.",
+     "tag": "Conceptual",
+     "tool": null,
+     "scenario": "A doctor stops giving life support to a dying patient. A nurse says, \"Stopping treatment is active euthanasia and must be stopped.\"",
+     "notes": [
+      "Passive euthanasia entails the withholding treatment necessary for the continuance of life.",
+      "Active euthanasia entails the use of lethal substances or forces, such as administering a lethal injection.",
+      "Passive euthanasia is known as pulling the plug and is legal under some circumstances in many countries.",
+      "Review the medical equipment status, then determine if treatment is being withheld or if a lethal substance is used.",
+      "Active euthanasia is more controversial because it involves a direct physical intervention with lethal force."
+     ],
+     "reading": {
+      "idea": [
+       "Passive euthanasia means withholding life support.",
+       "Active euthanasia uses lethal injections or forces.",
+       "Passive methods are legal in many places.",
+       "Active methods remain strictly regulated."
+      ],
+      "example": "A hospital team stops a breathing machine for an irreversible coma patient.",
+      "key_words": [
+       [
+        "passive",
+        "not taking active steps"
+       ],
+       [
+        "active",
+        "taking direct action"
+       ]
+      ],
+      "think": "How does stopping treatment differ from giving a lethal drug?"
+     },
+     "knowledge": {
+      "nodes": [
+       {
+        "id": "n1",
+        "type": "factual",
+        "note": 0,
+        "label": "Passive withholding",
+        "quote": "Passive euthanasia entails the withholding treatment necessary for the continuance of life.",
+        "from": "Euthanasia"
+       },
+       {
+        "id": "n2",
+        "type": "factual",
+        "note": 1,
+        "label": "Active substances",
+        "quote": "Active euthanasia entails the use of lethal substances or forces (such as administering a lethal injection)",
+        "from": "Euthanasia"
+       },
+       {
+        "id": "n3",
+        "type": "factual",
+        "note": 2,
+        "label": "Legal passive",
+        "quote": "Passive euthanasia (known as \"pulling the plug\") is legal under some circumstances in many countries.",
+        "from": "Euthanasia"
+       },
+       {
+        "id": "n4",
+        "type": "procedural",
+        "note": 3,
+        "label": "Review treatment",
+        "quote": "Passive euthanasia entails the withholding treatment necessary for the continuance of life.",
+        "from": "Euthanasia"
+       },
+       {
+        "id": "n5",
+        "type": "causal",
+        "note": 4,
+        "label": "Direct intervention"
+       },
+       {
+        "id": "m1",
+        "type": "factual",
+        "text": "Active euthanasia is legal or de facto legal in only a handful of countries.",
+        "label": "Few legal areas",
+        "quote": "Active euthanasia, however, is legal or de facto legal in only a handful of countries",
+        "from": "Euthanasia"
+       },
+       {
+        "id": "m3",
+        "type": "procedural",
+        "text": "Check doctor notes, then confirm if treatment was withheld or injected.",
+        "label": "Check notes",
+        "quote": "Passive euthanasia entails the withholding treatment necessary for the continuance of life.",
+        "from": "Euthanasia"
+       }
+      ],
+      "edges": [
+       [
+        "n1",
+        "defines",
+        "n3"
+       ],
+       [
+        "n2",
+        "supports",
+        "n5"
+       ],
+       [
+        "n4",
+        "then",
+        "n1"
+       ],
+       [
+        "m1",
+        "supports",
+        "n5"
+       ],
+       [
+        "m3",
+        "tests",
+        "n4"
+       ]
+      ]
+     },
+     "generated": true,
+     "source": {
+      "kind": "wikipedia",
+      "articles": [
+       {
+        "title": "Euthanasia",
+        "url": "https://en.wikipedia.org/wiki/Euthanasia"
+       }
+      ]
+     },
+     "heuristics": {
+      "root": "q1",
+      "nodes": [
+       {
+        "id": "q1",
+        "kind": "question",
+        "text": "Does the action involve administering a lethal substance?",
+        "why": "n2"
+       },
+       {
+        "id": "d1",
+        "kind": "decision",
+        "text": "Classify the action as active euthanasia.",
+        "why": "n2"
+       },
+       {
+        "id": "d2",
+        "kind": "decision",
+        "text": "Classify the action as passive euthanasia.",
+        "why": "n1"
+       }
+      ],
+      "edges": [
+       [
+        "q1",
+        "yes",
+        "d1"
+       ],
+       [
+        "q1",
+        "no",
+        "d2"
+       ]
+      ]
+     },
+     "model": {
+      "nodes": [
+       {
+        "id": "cause",
+        "why": "n1",
+        "text": "Life support treatment is being withheld.",
+        "parents": [],
+        "chances": [
+         {
+          "given": {},
+          "percent": 50
+         }
+        ]
+       },
+       {
+        "id": "sign1",
+        "why": "n3",
+        "text": "Doctors turn off the ventilator machine.",
+        "parents": [
+         "cause"
+        ],
+        "chances": [
+         {
+          "given": {
+           "cause": true
+          },
+          "percent": 85
+         },
+         {
+          "given": {
+           "cause": false
+          },
+          "percent": 15
+         }
+        ]
+       },
+       {
+        "id": "sign2",
+        "why": "n2",
+        "text": "No lethal injection drugs are ordered.",
+        "parents": [
+         "cause"
+        ],
+        "chances": [
+         {
+          "given": {
+           "cause": true
+          },
+          "percent": 75
+         },
+         {
+          "given": {
+           "cause": false
+          },
+          "percent": 25
+         }
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "cause",
+        "causes",
+        "sign1"
+       ],
+       [
+        "cause",
+        "causes",
+        "sign2"
+       ]
+      ],
+      "findings": [
+       {
+        "move": "deductive",
+        "target": "sign1",
+        "given": {
+         "cause": true
+        },
+        "label": "doctors turn off the ventilator machine, when life support treatment is being withheld",
+        "percent": 85
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {},
+        "label": "life support treatment is being withheld, before seeing any sign",
+        "percent": 50
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": true
+        },
+        "label": "life support treatment is being withheld, after seeing that doctors turn off the ventilator machine",
+        "percent": 85
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": true,
+         "sign2": true
+        },
+        "label": "life support treatment is being withheld, after seeing that doctors turn off the ventilator machine and no lethal injection drugs are ordered",
+        "percent": 94
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": false,
+         "sign2": false
+        },
+        "label": "life support treatment is being withheld, when neither sign shows",
+        "percent": 6
+       }
+      ],
+      "lesson": "Seeing both signs moves the chance that life support treatment is being withheld from 50% to 94%, and seeing neither moves it to 6%.",
+      "guessed": true,
+      "guess": {
+       "cause": {
+        "text": "Life support treatment is being withheld.",
+        "why": "n1",
+        "chance": 50
+       },
+       "signs": [
+        {
+         "text": "Doctors turn off the ventilator machine.",
+         "why": "n3",
+         "if_cause": 85,
+         "if_not": 15
+        },
+        {
+         "text": "No lethal injection drugs are ordered.",
+         "why": "n2",
+         "if_cause": 75,
+         "if_not": 25
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "t5b440ac27e-3",
+     "topic": "Understanding the ethics and definitions of euthanasia",
+     "title": "Motive and intent",
+     "mission": "Evaluate how the motive defines true euthanasia.",
+     "tag": "Epistemic",
+     "tool": null,
+     "scenario": "An heir helps a sick relative die painlessly. A critic says, \"This is murder because the heir wants the inheritance money.\"",
+     "notes": [
+      "The principal thing that distinguishes euthanasia from intentional killing is the agent's motive.",
+      "The motive must be a good motive insofar as the good of the person killed is concerned.",
+      "Killing a person suffering from an incurable disease for personal gain constitutes murder rather than euthanasia.",
+      "Analyze the primary reasons for the action, then check if personal gain or patient relief is the goal.",
+      "An improper motive invalidates the euthanasia classification because the act fails to serve the patient's best interests."
+     ],
+     "reading": {
+      "idea": [
+       "Euthanasia requires the intent to relieve suffering.",
+       "Motive separates mercy from murder.",
+       "Personal gain turns the act into murder.",
+       "The patient's best interests must guide the agent."
+      ],
+      "example": "A doctor relieves pain without any financial benefit.",
+      "key_words": [
+       [
+        "motive",
+        "the reason for doing something"
+       ],
+       [
+        "gain",
+        "obtaining an advantage or profit"
+       ]
+      ],
+      "think": "Why does personal gain disqualify an act as euthanasia?"
+     },
+     "knowledge": {
+      "nodes": [
+       {
+        "id": "n1",
+        "type": "conceptual",
+        "note": 0,
+        "label": "Motive matters",
+        "quote": "the principal thing that distinguishes euthanasia from intentional killing simpliciter is the agent's motive",
+        "from": "Euthanasia"
+       },
+       {
+        "id": "n2",
+        "type": "epistemic",
+        "note": 1,
+        "label": "Good of person",
+        "quote": "it must be a good motive insofar as the good of the person killed is concerned.",
+        "from": "Euthanasia"
+       },
+       {
+        "id": "n3",
+        "type": "factual",
+        "note": 2,
+        "label": "Personal gain"
+       },
+       {
+        "id": "n4",
+        "type": "procedural",
+        "note": 3,
+        "label": "Analyze reasons"
+       },
+       {
+        "id": "n5",
+        "type": "causal",
+        "note": 4,
+        "label": "Improper motive",
+        "quote": "the motive forms a crucial part of arguments for euthanasia, because it must be in the best interests of the person",
+        "from": "Euthanasia"
+       },
+       {
+        "id": "m1",
+        "type": "conceptual",
+        "text": "The death must be intended rather than accidental, and the intent must be a merciful death.",
+        "label": "Merciful intent",
+        "quote": "the death must be intended rather than accidental, and the intent of the action must be a \"merciful death\".",
+        "from": "Euthanasia"
+       },
+       {
+        "id": "m2",
+        "type": "factual",
+        "text": "Euthanasia is defined as a deliberate intervention undertaken with the express intention of ending a life to relieve intractable suffering.",
+        "label": "Relieve suffering",
+        "quote": "a deliberate intervention undertaken with the express intention of ending a life to relieve intractable suffering",
+        "from": "Euthanasia"
+       },
+       {
+        "id": "m3",
+        "type": "procedural",
+        "text": "Examine financial records, then interview the agent about their primary intent.",
+        "label": "Examine records",
+        "quote": "killing a person suffering from an incurable disease for personal gain",
+        "from": "Euthanasia"
+       }
+      ],
+      "edges": [
+       [
+        "n1",
+        "supports",
+        "n2"
+       ],
+       [
+        "n2",
+        "leads_to",
+        "n5"
+       ],
+       [
+        "n3",
+        "weakens",
+        "n1"
+       ],
+       [
+        "n4",
+        "then",
+        "n3"
+       ],
+       [
+        "m1",
+        "supports",
+        "n2"
+       ],
+       [
+        "m2",
+        "supports",
+        "n1"
+       ],
+       [
+        "m3",
+        "tests",
+        "n4"
+       ]
+      ]
+     },
+     "generated": true,
+     "source": {
+      "kind": "wikipedia",
+      "articles": [
+       {
+        "title": "Euthanasia",
+        "url": "https://en.wikipedia.org/wiki/Euthanasia"
+       }
+      ]
+     },
+     "heuristics": {
+      "root": "q1",
+      "nodes": [
+       {
+        "id": "q1",
+        "kind": "question",
+        "text": "Is the primary motive the personal gain of the agent?",
+        "why": "n3"
+       },
+       {
+        "id": "d1",
+        "kind": "decision",
+        "text": "Classify the act as murder rather than euthanasia.",
+        "why": "n3"
+       },
+       {
+        "id": "d2",
+        "kind": "decision",
+        "text": "Consider the act as potential euthanasia based on relief.",
+        "why": "n2"
+       }
+      ],
+      "edges": [
+       [
+        "q1",
+        "yes",
+        "d1"
+       ],
+       [
+        "q1",
+        "no",
+        "d2"
+       ]
+      ]
+     },
+     "model": {
+      "nodes": [
+       {
+        "id": "cause",
+        "why": "n2",
+        "text": "The agent acts solely for the patient's best interests.",
+        "parents": [],
+        "chances": [
+         {
+          "given": {},
+          "percent": 70
+         }
+        ]
+       },
+       {
+        "id": "sign1",
+        "why": "n3",
+        "text": "The agent receives no financial benefit from the death.",
+        "parents": [
+         "cause"
+        ],
+        "chances": [
+         {
+          "given": {
+           "cause": true
+          },
+          "percent": 80
+         },
+         {
+          "given": {
+           "cause": false
+          },
+          "percent": 20
+         }
+        ]
+       },
+       {
+        "id": "sign2",
+        "why": "m2",
+        "text": "Medical records show severe untreatable pain.",
+        "parents": [
+         "cause"
+        ],
+        "chances": [
+         {
+          "given": {
+           "cause": true
+          },
+          "percent": 90
+         },
+         {
+          "given": {
+           "cause": false
+          },
+          "percent": 10
+         }
+        ]
+       }
+      ],
+      "edges": [
+       [
+        "cause",
+        "causes",
+        "sign1"
+       ],
+       [
+        "cause",
+        "causes",
+        "sign2"
+       ]
+      ],
+      "findings": [
+       {
+        "move": "deductive",
+        "target": "sign1",
+        "given": {
+         "cause": true
+        },
+        "label": "the agent receives no financial benefit from the death, when the agent acts solely for the patient's best interests",
+        "percent": 80
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {},
+        "label": "the agent acts solely for the patient's best interests, before seeing any sign",
+        "percent": 70
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": true
+        },
+        "label": "the agent acts solely for the patient's best interests, after seeing that the agent receives no financial benefit from the death",
+        "percent": 90
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": true,
+         "sign2": true
+        },
+        "label": "the agent acts solely for the patient's best interests, after seeing that the agent receives no financial benefit from the death and medical records show severe untreatable pain",
+        "percent": 99
+       },
+       {
+        "move": "abductive",
+        "target": "cause",
+        "given": {
+         "sign1": false,
+         "sign2": false
+        },
+        "label": "the agent acts solely for the patient's best interests, when neither sign shows",
+        "percent": 6
+       }
+      ],
+      "lesson": "Seeing both signs moves the chance that the agent acts solely for the patient's best interests from 70% to 99%, and seeing neither moves it to 6%.",
+      "guessed": true,
+      "guess": {
+       "cause": {
+        "text": "The agent acts solely for the patient's best interests.",
+        "why": "n2",
+        "chance": 70
+       },
+       "signs": [
+        {
+         "text": "The agent receives no financial benefit from the death.",
+         "why": "n3",
+         "if_cause": 80,
+         "if_not": 20
+        },
+        {
+         "text": "Medical records show severe untreatable pain.",
+         "why": "m2",
+         "if_cause": 90,
+         "if_not": 10
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "source": {
+    "kind": "wikipedia",
+    "articles": [
+     {
+      "title": "Euthanasia",
+      "url": "https://en.wikipedia.org/wiki/Euthanasia"
+     }
+    ]
+   }
+  },
+  "problems": {
+   "Voluntary choice or murder?": [
+    "2 key words (asked 3)"
+   ],
+   "Active or passive act?": [
+    "graph lacks ['conceptual']",
+    "2 key words (asked 3)"
+   ],
+   "Motive and intent": [
+    "2 key words (asked 3)"
+   ],
+   "skill check": [
+    "ind-fact: inductive situation may give only one case",
+    "ind-proc: inductive situation may give only one case",
+    "ind-rela: inductive situation may give only one case"
+   ]
+  },
+  "skill_seconds": 4.0,
+  "items": {
+   "t5b440ac27e:ind-fact": {
+    "id": "t5b440ac27e:ind-fact",
+    "reasoning": "inductive",
+    "knowledge": "factual",
+    "case": "t5b440ac27e-1",
+    "situation": "In country A, voluntary euthanasia is legal when requested. In country B, voluntary euthanasia is legal with patient consent. In country C, voluntary euthanasia is legal with informed permission.",
+    "question": "What do these 3 countries show about voluntary euthanasia laws?"
+   },
+   "t5b440ac27e:ind-conc": {
+    "id": "t5b440ac27e:ind-conc",
+    "reasoning": "inductive",
+    "knowledge": "conceptual",
+    "case": "t5b440ac27e-2",
+    "situation": "Case 1 involves withholding treatment. Case 2 involves stopping life support. Case 3 involves letting a patient die by removing machines.",
+    "question": "What common term connects these 3 medical situations?"
+   },
+   "t5b440ac27e:ind-proc": {
+    "id": "t5b440ac27e:ind-proc",
+    "reasoning": "inductive",
+    "knowledge": "procedural",
+    "case": "t5b440ac27e-1",
+    "situation": "Doctor Alex checks the patient's clear request. Doctor Sam ensures the consent is fully informed. Doctor Taylor verifies the patient's valid agreement before proceeding.",
+    "question": "What common steps do these 3 doctors take?"
+   },
+   "t5b440ac27e:ind-caus": {
+    "id": "t5b440ac27e:ind-caus",
+    "reasoning": "inductive",
+    "knowledge": "causal",
+    "case": "t5b440ac27e-1",
+    "situation": "When respect for autonomy guides a case, voluntary euthanasia is allowed. When personal consent is clearly given, voluntary euthanasia is permitted. When a patient decides freely, voluntary euthanasia is accepted.",
+    "question": "What makes voluntary euthanasia allowed in these 3 cases?"
+   },
+   "t5b440ac27e:ind-rela": {
+    "id": "t5b440ac27e:ind-rela",
+    "reasoning": "inductive",
+    "knowledge": "relational",
+    "case": "t5b440ac27e-1",
+    "situation": "Patient A gives consent and gets voluntary euthanasia. Patient B gives no consent and faces illegal involuntary euthanasia. Patient C gives forced agreement and faces illegal procedures.",
+    "question": "How does consent link to the legality in these 3 examples?"
+   },
+   "t5b440ac27e:ded-fact": {
+    "id": "t5b440ac27e:ded-fact",
+    "reasoning": "deductive",
+    "knowledge": "factual",
+    "case": "t5b440ac27e-1",
+    "situation": "Involuntary euthanasia is illegal in all countries. A hospital in country X performs euthanasia without asking the patient.",
+    "question": "Is this action legal according to the rule, and why?"
+   },
+   "t5b440ac27e:ded-conc": {
+    "id": "t5b440ac27e:ded-conc",
+    "reasoning": "deductive",
+    "knowledge": "conceptual",
+    "case": "t5b440ac27e-2",
+    "situation": "Active euthanasia entails the use of lethal substances. A nurse administers a lethal injection to end suffering.",
+    "question": "Does this action count as active euthanasia, and why?"
+   },
+   "t5b440ac27e:ded-proc": {
+    "id": "t5b440ac27e:ded-proc",
+    "reasoning": "deductive",
+    "knowledge": "procedural",
+    "case": "t5b440ac27e-2",
+    "situation": "The rule to classify an act is to review equipment status and check for lethal substances. A doctor turns off a life support machine without using lethal drugs.",
+    "question": "What classification do you get when you follow these steps?"
+   },
+   "t5b440ac27e:ded-caus": {
+    "id": "t5b440ac27e:ded-caus",
+    "reasoning": "deductive",
+    "knowledge": "causal",
+    "case": "t5b440ac27e-3",
+    "situation": "An improper motive invalidates the euthanasia classification because the act fails to serve the patient's best interests. An heir kills a sick relative for inheritance money.",
+    "question": "Does this motive make the act murder, and why?"
+   },
+   "t5b440ac27e:ded-rela": {
+    "id": "t5b440ac27e:ded-rela",
+    "reasoning": "deductive",
+    "knowledge": "relational",
+    "case": "t5b440ac27e-3",
+    "situation": "Personal gain turns an act into murder instead of euthanasia. A helper acts to get money from a relative.",
+    "question": "How does personal gain change the action type here?"
+   },
+   "t5b440ac27e:abd-fact": {
+    "id": "t5b440ac27e:abd-fact",
+    "reasoning": "abductive",
+    "knowledge": "factual",
+    "case": "t5b440ac27e-1",
+    "situation": "A patient requested to end their life, but the doctor refused because the country bans it entirely.",
+    "question": "What specific rule about consent or geography explains this refusal?"
+   },
+   "t5b440ac27e:abd-conc": {
+    "id": "t5b440ac27e:abd-conc",
+    "reasoning": "abductive",
+    "knowledge": "conceptual",
+    "case": "t5b440ac27e-2",
+    "situation": "A nurse insists that stopping a machine is active euthanasia, even though no drugs were given.",
+    "question": "What misunderstanding of active and passive euthanasia explains the nurse's claim?"
+   },
+   "t5b440ac27e:abd-proc": {
+    "id": "t5b440ac27e:abd-proc",
+    "reasoning": "abductive",
+    "knowledge": "procedural",
+    "case": "t5b440ac27e-3",
+    "situation": "A critic claims a helper committed murder, ignoring the medical checks that were performed.",
+    "question": "What steps were likely missed or ignored that led to this murder claim?"
+   },
+   "t5b440ac27e:abd-caus": {
+    "id": "t5b440ac27e:abd-caus",
+    "reasoning": "abductive",
+    "knowledge": "causal",
+    "case": "t5b440ac27e-3",
+    "situation": "A helper successfully ended a relative's life, but everyone called it murder instead of mercy.",
+    "question": "What hidden motive could best explain why people call it murder?"
+   },
+   "t5b440ac27e:abd-rela": {
+    "id": "t5b440ac27e:abd-rela",
+    "reasoning": "abductive",
+    "knowledge": "relational",
+    "case": "t5b440ac27e-3",
+    "situation": "An heir helped a relative die and gained money, leading police to arrest them immediately.",
+    "question": "What link between inheritance and intent best explains the police reaction?"
+   }
+  }
+ }
+]

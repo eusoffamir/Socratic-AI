@@ -32,7 +32,7 @@ READING_CHARS = 400  # a request this long is the learner's own reading, so Wiki
 _SKIP_SECTIONS = {"see also", "references", "external links", "further reading", "notes", "bibliography",
                   "sources", "citations", "footnotes", "works cited", "gallery"}
 
-TITLE_SYSTEM = """You help a tutor find reading for a topic. Name the English Wikipedia articles that best cover the REQUEST for a beginner: 1 article, or 2 when a second one adds the main idea (for example "Coffee" and "Health effects of coffee"). Give exact article titles as they appear on Wikipedia.
+TITLE_SYSTEM = """You help a tutor find reading for a topic. Name the English Wikipedia articles that best cover the REQUEST for a beginner: 1 article, or 2 when a second one adds the main idea (for example "Coffee" and "Health effects of coffee"). Give exact article titles as they appear on Wikipedia, and only titles you are sure exist. If unsure, give the broader, well known article.
 Reply with ONLY this JSON: {"titles": [""]}"""
 
 log = logging.getLogger("socratic.sources")
@@ -81,6 +81,17 @@ def _article(title):
     return {"title": page["title"], "url": page.get("fullurl") or "", "text": text}
 
 
+# Small words that make Wikipedia's search worse ("why do we forget things"
+# found a TV show), so the fallback search sends only the main words.
+_STOP = {"what", "when", "where", "which", "with", "this", "that", "does", "from", "your", "about", "have",
+         "they", "their", "things", "thing", "work", "works", "ever", "right", "good", "into", "make", "should"}
+
+
+def _main_words(request):
+    words = [w for w in re.findall(r"[A-Za-z]{4,}", request) if w.lower() not in _STOP]
+    return " ".join(words) or request
+
+
 def _search(request):
     hits = _get({"action": "query", "list": "search", "srsearch": request[:200], "srlimit": 3, "srprop": ""})
     return [h["title"] for h in hits["query"]["search"]]
@@ -99,6 +110,23 @@ def _titles(request):
         return []
     titles = data.get("titles") if isinstance(data, dict) else None
     return [t.strip()[:120] for t in titles if isinstance(t, str) and t.strip()][:MAX_ARTICLES] if isinstance(titles, list) else []
+
+
+def _words(text):
+    """The real words of a title, cut to 5 letters so "area" and "areas" match."""
+    return {w[:5] for w in re.findall(r"[a-z]{4,}", text.lower())}
+
+
+def _closest(title):
+    """When a named title does not exist ("Hazardous area"), the top search hit
+    for that title ("Electrical equipment in hazardous areas"), but only if it
+    shares a real word with it, so a near miss never brings in junk. Seen 28
+    November 2026: without this the whole request was searched instead and
+    found "National Electrical Code"."""
+    for hit in _search(title)[:1]:
+        if _words(title) & _words(hit):
+            return _article(hit)
+    return None
 
 
 def _direct(request):
@@ -179,12 +207,13 @@ def find(request, article=None):
     try:
         direct = (_article(article) if article else None) or _direct(request)
         articles = [direct] if direct else []
-        for title in [] if direct else _titles(request) or _search(request)[:MAX_ARTICLES]:
-            a = _article(title)
+        named = [] if direct else _titles(request)
+        for title in named or ([] if direct else _search(_main_words(request))[:MAX_ARTICLES]):
+            a = _article(title) or (_closest(title) if named else None)
             if a and a["title"] not in [x["title"] for x in articles]:
                 articles.append(a)
         if not articles:  # the named titles did not exist: try the search once more
-            for title in _search(request):
+            for title in _search(_main_words(request)):
                 if (a := _article(title)):
                     articles.append(a)
                     break

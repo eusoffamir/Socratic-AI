@@ -163,3 +163,13 @@ def test_meanings_ask_only_when_the_topic_is_unclear(monkeypatch):
 def test_find_tries_the_picked_article_first(wiki):
     found = sources.find("mercury", article="Mercury (planet)")
     assert found["articles"][0]["title"] == "Mercury (planet)"
+
+
+def test_a_missing_named_title_takes_its_closest_search_hit(wiki, monkeypatch):
+    # "Sleep cycles" does not exist, but searching it finds "Sleep", which shares a word.
+    wiki += ["Sleep cycles"]
+    found = sources.find("why do we wake up at night")
+    assert found["articles"][0]["title"] == "Sleep"
+    # a hit that shares no real word with the named title is not taken
+    wiki[:] = ["Quantum widgets"]
+    assert sources._closest("Quantum widgets") is None

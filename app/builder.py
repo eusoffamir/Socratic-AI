@@ -102,10 +102,35 @@ def _text(value, limit, what):
     """One clean string within the word limit. Dashes become commas (app text rule)."""
     if not isinstance(value, str) or not value.strip():
         raise TopicError(f"The {what} is missing.")
-    text = re.sub(r"\s*(—|–|--)\s*", ", ", value.strip())
+    text = _percentify(re.sub(r"\s*(—|–|--)\s*", ", ", value.strip()))
     if len(text.split()) > limit:
         raise TopicError(f"The {what} is too long.")
     return text
+
+
+# A chance written as a simple fraction ("1/3") becomes a percentage (app text
+# rule), since the prompt alone did not stop it (Monty Hall, 28 November 2026).
+_FRACTION = re.compile(r"(?<![\d/.])([1-9])/([2-9]|1[0-2])(?![\d/])")
+
+
+def _percentify(text):
+    def pct(m):
+        a, b = int(m.group(1)), int(m.group(2))
+        return f"{round(100 * a / b)}%" if a < b else m.group(0)
+    return _FRACTION.sub(pct, text)
+
+
+def _some(values, limit, what, most):
+    """The items that pass the word limit, at most `most`. One item too long is
+    dropped on its own, so it no longer throws away the whole case (seen 28
+    November 2026, all 3 pump cases lost to 1 long reading line each)."""
+    out = []
+    for v in values[:most]:
+        try:
+            out.append(v() if callable(v) else _text(v, limit, what))
+        except TopicError:
+            continue
+    return out
 
 
 def _label(value):
@@ -222,9 +247,9 @@ def clean_case(raw, topic, case_id, source=None, text=None):
     if len(notes) < NOTES_PER_CASE:
         raise TopicError("A case has too few notes.")
     r = raw.get("reading") if isinstance(raw.get("reading"), dict) else {}
-    ideas = [_text(i, WORDS["idea"], "reading") for i in (r.get("idea") or [])[:4]]
-    words = [[_text(w, WORDS["key_word"], "key word"), _text(m, WORDS["meaning"], "key word meaning")]
-             for w, m in (p for p in (r.get("key_words") or [])[:3] if isinstance(p, list) and len(p) == 2)]
+    ideas = _some(r.get("idea") or [], WORDS["idea"], "reading", 4)
+    words = _some([(lambda w=w, m=m: [_text(w, WORDS["key_word"], "key word"), _text(m, WORDS["meaning"], "key word meaning")])
+                   for w, m in (p for p in (r.get("key_words") or []) if isinstance(p, list) and len(p) == 2)], 0, "key word", 3)
     if len(ideas) < 2 or not words:
         raise TopicError("A reading is too short.")
 
@@ -312,10 +337,10 @@ Examples from another topic:
 - abductive, relational. situation "Your football team has won every match this season when it wore its blue kit." question "What could best explain this link?"
 
 Rules:
-- situation: at most 35 words, concrete, giving the facts the learner needs. Inductive gives at least 3 separate cases or observations (3 places, 3 years, 3 people or 3 results) and asks what general idea they suggest, so 1 example alone is never inductive. Deductive gives a rule and a new case. Abductive gives a surprising observation with information missing.
+- situation: at most 35 words, concrete, giving the facts the learner needs. Inductive gives at least 3 separate cases or observations (3 places, 3 years, 3 people or 3 results) and asks what general idea they suggest, so 1 example alone is never inductive. The 3 cases must really differ (not 1 fact said 3 ways), each must give what happened or was found, and the situation must never state the general idea itself, so the learner has to find it. Deductive gives a rule and a new case. Abductive gives a surprising observation with information missing.
 - Make each situation fun and easy to picture, so a learner wants to answer it. Use a named person, a friend, a social media post, a game, a film or everyday student life. The fun never changes the facts, the reasoning type or the knowledge type the question needs.
 - question: at most 20 words, exactly one question, ending with "?".
-- Use only well known facts about the topic. Easy English, short smooth sentences, no colons joining parts, no dashes, no emoji. Chances and shares as percentages, never fractions or words like "half" or "one in three".
+- Use only well known facts about the topic. Easy English, short smooth sentences, no colons joining parts, no dashes, no emoji. Chances and shares as percentages, never fractions or words like "half" or "one in three". Numbers as digits, like 2 or 10%, never as words.
 - case: the number (1, 2 or 3) of the case it fits best.
 
 Reply with ONLY this JSON:

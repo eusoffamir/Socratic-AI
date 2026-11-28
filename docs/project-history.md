@@ -189,7 +189,7 @@ Updated 28 November 2026.
 2. Demo to Dr Ho (`docs/industrial/demo-dr-ho.md`) and go through `docs/supervisor/questions-for-dr-ho.md`.
 3. After his answers, task 3 (graph prompt) and task 5 (relation classes) for the Ex inspection use case.
 4. Plan the January 2027 teaching study (cohort, test forms, ethics).
-5. Try many topics on Gemini and tighten the Builder prompts.
+5. Try many topics on Gemini and tighten the Builder prompts. Done once on 28 November (`docs/evaluation/topic-test-2026-11-28.md`), with fixes; repeated facts in inductive skill check questions remain.
 6. A real quant book with Dr Ho, then simple RAG.
 7. FYP2 evaluation, R1 to R9, Assessor against human markers, the teaching study.
 

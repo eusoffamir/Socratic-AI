@@ -247,3 +247,20 @@ def test_short_topics_get_angles():
     c = TestClient(main.app)
     assert len(c.post("/api/topic/angles", json={"text": "thanos"}).json()["angles"]) == 3
     assert c.post("/api/topic/angles", json={"text": "Was Thanos right?"}).json()["angles"] == []
+
+
+def test_one_long_reading_line_or_key_word_no_longer_drops_the_case():
+    long = "word " * 60
+    r = raw_case()
+    r["reading"] = {**r["reading"], "idea": ["A short idea.", long, "Another short idea."],
+                    "key_words": [["Blind test", "nobody knows who got what"], ["Bad", long], ["Placebo", "a fake pill"]]}
+    case = builder.clean_case(r, "Sugar", "t0123456789-1")
+    assert case["reading"]["idea"] == ["A short idea.", "Another short idea."]
+    assert [w for w, _ in case["reading"]["key_words"]] == ["Blind test", "Placebo"]
+
+
+def test_simple_fractions_become_percentages():
+    case = builder.clean_case(raw_case(scenario="A friend says, \"You have a 1/3 chance, so switching gives 2/3.\""),
+                              "Doors", "t0123456789-1")
+    assert "33% chance" in case["scenario"] and "67%" in case["scenario"]
+    assert builder._percentify("open 24/7 on 1/2/2020") == "open 24/7 on 1/2/2020"
