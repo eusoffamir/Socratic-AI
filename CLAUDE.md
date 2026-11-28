@@ -85,7 +85,7 @@ Design requirements R1 to R9 and honest status: see history file.
 
 ## Next steps
 
-1. Goal 1 is built (21 October 2026). Checked against one human marker on 28 November 2026 (`docs/evaluation/human-marks-2026-11-28.md`), a second marker has started. Next, Eusoff marks the 12 new inductive answers (C25 to C36), the second marker finishes, then redo the numbers in `docs/thesis/drafts/fyp2-results-notes.md`.
+1. Goal 1 is built (21 October 2026). Checked against one human marker on 28 November 2026 (`docs/evaluation/human-marks-2026-11-28.md`), a second marker has started. Eusoff marked all 73 (with 12 constructed inductive answers); inductive on the test rows kappa 0.74. Next, the second marker finishes, then redo the numbers in `docs/thesis/drafts/fyp2-results-notes.md`.
 1. Goal 2 (any topic) is built (21 October 2026, see history file "Goal 2"). Next, try many topics on Gemini, tighten the Builder prompts from what goes wrong, and show Dr Ho.
 1. Goal 3 started 22 October 2026 (Dr Ho planned it for next semester). Steps 1 to 5 are done (plan, decision trees, Bayesian networks, sources and quotes, reasoning as graph moves; all plain Python; Wikipedia stands in for a quant book, since Dr Ho could not name one). Steps 6 and 7 are done too (a full-width Knowledge page from the sidebar; the Builder drafts a tree and a model with AI-guessed chances for any topic). All 7 steps of the plan are built. Next, show Dr Ho `docs/supervisor/goals/goal3-plan.md` and the Knowledge page, and the step 5 graph reading was checked against a human marker on 28 November 2026 (it does not match how a person reads reasoning, question 23 for Dr Ho). Steps in `docs/supervisor/goals/goal3-plan.md`.
 2. Improve prompts from real transcripts, keep every transcript.

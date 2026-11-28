@@ -14,7 +14,7 @@ Results, all 61 answers, Assessor version 2026-11-28 (kappa).
 
 Prompt fix, tuned on tune rows only, checked on the 40 test rows. Deductive 0.32 to 0.47, abductive 0.50 to 0.52, epistemic 0.17 to 0.30, inductive still 0.
 
-Redo in January. 12 constructed inductive answers were added on 28 November (C25 to C36, test rows, `eval/ai_marks_2026-11-28_inductive.csv` holds the AI's marks), waiting for the human mark. Then inductive can be reported.
+Inductive, after 12 constructed inductive answers were added and marked (C25 to C36, `eval/ai_marks_2026-11-28_all73.csv`). Test rows (52): inductive 94% (kappa 0.74), deductive 83% (0.46), abductive 83% (0.50). All 73: inductive 0.63, deductive 0.55, abductive 0.44. The 12 were written to show inductive, so they are easier than real answers; real inductive answers are rare (1 in 111 saved).
 
 Discussion points.
 - The standards are marked well enough to use. The reasoning types are the weak part, which matters, because they are the main measure of Goal 1.

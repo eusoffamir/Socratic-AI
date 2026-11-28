@@ -75,3 +75,17 @@ Re-reading saved steps with new rules needs no model call: `python eval/reread_g
 A second marker (a classmate) started on the "Second Marker Sheet" and marked 13 answers, without seeing Eusoff's marks (`eval/marks_second.csv`, more to come). On those 13, 238 of 273 marks were the same as Eusoff's (87%). The 9 standards mostly held (precision, depth, breadth, fairness kappa 0.58 to 1.00, accuracy 0.40). The reasoning types did not: the second marker gave inductive to 0 answers where Eusoff gave 2, abductive to 0 where Eusoff gave 3, and deductive agreed only 77% (kappa 0.26).
 
 What it means. Only 13 answers, so this is a first look, but two people do not mark the reasoning types the same way. That limits how well any AI can agree with a human on them. The differences were all on borderline answers (a cause given only as a name, someone else's leap described, a plan to test), so the marking guide now has 4 questions to ask in order and made-up near misses (section "The reasoning types"). The second marker started before that was added.
+
+## Inductive, judged for the first time (28 November 2026, later)
+
+12 constructed answers (C25 to C36, test rows) were added so inductive could be judged, and Eusoff marked them blind (`eval/marks_eusoff.csv` now has 73 rows). The AI's marks for all 73 are joined in `eval/ai_marks_2026-11-28_all73.csv` (Assessor 2026-11-28, one run).
+
+| Reasoning type | All 73, agree | kappa | Test rows (52), agree | kappa |
+|---|---|---|---|---|
+| inductive | 93% | 0.63 | 94% | 0.74 |
+| deductive | 85% | 0.55 | 83% | 0.46 |
+| abductive | 84% | 0.44 | 83% | 0.50 |
+
+On the 12 new answers alone, inductive agreed 83% (kappa 0.68). Where they differed: the AI gave inductive to a plan to test (C29) and to C28, which Eusoff read as deductive. Eusoff gave inductive to C30, a plan to test, which the new guide rule would mark 0. So both sides still slip on "a plan to test is not inductive".
+
+Note that these 12 answers were written to show inductive reasoning, so they are easier than real answers. Real learner answers with inductive reasoning are still rare (1 in 111 saved answers).
