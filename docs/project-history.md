@@ -179,7 +179,7 @@ Updated 28 November 2026.
 
 - **Works and is live.** Tutor, Assessor, Planner, Checker, Coach, Reasoning, Explainer and Topic Builder agents, the skill check, Overall status, Knowledge and Diagnosis pages, Sign in with Google. Real Gemini calls work on the free tier, with Groq as backup. Sessions save to Supabase. 227 tests pass in mock mode.
 - **Checked once.** The Assessor and the Reasoning agent against one human marker (28 November, `docs/evaluation/human-marks-2026-11-28.md`), 7 of 9 standards agree well, inductive cannot be judged yet (1 test answer). The graph reading lands on real links in only 11 of 60 answers.
-- **Not checked yet.** A second human marker. Builder topics other than quant on many runs.
+- **In progress.** A second human marker (13 of 73 answers so far). Builder topics other than quant were tried on 13 topics on 28 November, with fixes.
 - **Still drafts.** Knowledge type tags, mastery thresholds, the engineer checklist, relation classes, the Ex problem statement and the teaching study plan, all waiting for Dr Ho.
 - **Not built.** Real RAG from a quant book (Wikipedia stands in). Azure is coded but only tested against a fake server.
 
