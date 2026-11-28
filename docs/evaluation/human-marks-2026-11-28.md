@@ -69,3 +69,9 @@ Why it rarely applied. The run now saves the model's steps (`graph_steps` column
 What it means. Getting more steps does not help, because "forward along a link is deductive, backward is abductive" is not how a person reads these answers. A learner who says "it might be luck, so it is not proof" walks forward from luck to not proof, which the human reads as abductive or epistemic. This is a question about the definition, for Dr Ho (questions list, item 23), not a prompt problem. Until then the graph reading stays a draft and is not used for any mark.
 
 Re-reading saved steps with new rules needs no model call: `python eval/reread_graph.py <file>`.
+
+## The same marker twice (28 November 2026, later)
+
+Eusoff marked 13 of the answers again by chance, on the second marker sheet, without looking at his first marks (`eval/marks_eusoff_repeat.csv`). 238 of 273 marks were the same (87%). The 9 standards mostly held (precision, depth, breadth, fairness kappa 0.58 to 1.00, accuracy 0.40). The reasoning types did not: inductive went from 2 answers to 0, abductive from 3 to 0, and deductive agreed only 77% (kappa 0.26).
+
+What it means. Only 13 answers, so this is a first look, but even one careful person does not mark the reasoning types the same way twice. That limits how well any AI can agree with a human on them, and it is a second reason (with the graph reading) to make the rules for the three reasoning types clearer in the marking guide before the second marker starts.
