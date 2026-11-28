@@ -109,6 +109,27 @@ Write the **one** move the answer mainly makes:
 - Mark what the answer **does**, not the words it uses. "I think" does not make an answer abductive.
 - A bare claim with no step from one idea to another ("it is luck") is 0 on all three.
 
+**Ask these in order (added 28 November 2026).** The same marker gave different reasoning marks to the same answers a few hours apart, always on borderline answers, so these rules settle the borderline cases. They match the Reasoning agent's rules in `app/reasoning.py`, so a person and the AI mark the same way.
+
+1. **Is there a step?** The answer must give a reason and a claim joined in its own words ("so", "because", "since", or the same meaning). No step means 0 on all three. A reason that is only a name ("because overfitting", "because of luck") is not a step, since it does not say how the name leads to the claim.
+2. **Inductive?** The learner turns several cases, results or observations into a general idea. They must do it themselves. Naming or criticising someone else's leap ("they assume past wins mean future wins") is not inductive. One case is not enough, and a plan to test many times is not inductive yet, because no results are turned into an idea.
+3. **Deductive?** A general rule or known fact is applied to reach a conclusion for this case, even when the rule is short ("prices have no memory, so yesterday tells us little").
+4. **Abductive?** Something seen (a streak, a link, a result) plus a cause offered to explain why it happened ("it jumped, probably because the company reported good sales"). Saying "it might be luck" only to dismiss a claim, proposing a test, or saying a claim may be wrong is not abductive.
+
+More than one can be 1. Mark only what is clearly there, and when it is borderline after these questions, mark 0 and write a note.
+
+| Answer (made up for this guide) | inductive | deductive | abductive | Why |
+|---|---|---|---|---|
+| "Because of luck." | 0 | 0 | 0 | A name with no step |
+| "My 3 friends who studied late all did worse, so late study usually hurts." | 1 | 0 | 0 | Several cases to a general idea, by the learner |
+| "My friend did worse after studying late, so late study hurts." | 0 | 0 | 0 | One case only |
+| "I would test it on 5 more groups to be sure." | 0 | 0 | 0 | A plan, no results yet |
+| "He assumes that what worked before will work again, which is not always true." | 0 | 0 | 0 | Names someone else's leap and doubts it (epistemic knowledge, not a reasoning type) |
+| "Sleep helps memory, so the student who slept should recall more." | 0 | 1 | 0 | A general fact applied to this case |
+| "Sales rose this week, probably because of the holiday." | 0 | 0 | 1 | Something seen plus a cause that explains it |
+| "It is probably just luck, so do not buy." | 0 | 0 | 0 | Luck used to dismiss, no cause for what was seen |
+| "Most of the 5 shops raised prices after the tax, so the tax likely pushes prices up, and this shop will too." | 1 | 1 | 0 | Cases to a rule, then the rule applied |
+
 ## The knowledge types (1 or 0 each)
 
 Write 1 only when the answer **uses** that kind of knowledge, not just names it.
