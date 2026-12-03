@@ -90,3 +90,11 @@ Five voice notes, mostly about the startup track (full transcript in the git-ign
 - For the Final Year Project, the proof of concept on the open-source dataset (the AI4I Diagnosis work) might be enough. Dr Ho will check.
 - The industrial partner has not replied yet, probably their busy season. The preliminary results on existing datasets are a good starting point.
 - Beyond the FYP, sit down together to work out the value proposition and what the product's real outcome would be.
+
+## 3 December 2026, voice notes on the next step
+
+Four voice notes (full transcript in the git-ignored `meetings/meeting3-notes-full.md`, section 11). The part that matters here:
+
+- Dr Ho suggests a funded master's or PhD as the lowest-risk way to keep building the product after the FYP.
+- He suggests a new problem area for the reasoning agent, solder joints on printed circuit boards and micro-bump bonding in advanced packaging. From images and process settings (temperature, pressure, mixture), work back to why a bond formed badly, using a knowledge graph.
+- Meeting after Eusoff's exams (7 and 10 December), on 11 December or 14 to 16 December, in person or online.
